@@ -1,0 +1,76 @@
+name: Actualizar web
+
+on:
+  schedule:
+    - cron: '7 * * * *'   # cada hora (minuto 7)
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Leer todo el historial del canal'
+        type: boolean
+        default: false
+      force:
+        description: 'Publicar aunque no haya posts nuevos'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fotos guardadas
+        uses: actions/cache@v4
+        with:
+          path: data/img
+          key: img-${{ github.run_id }}
+          restore-keys: img-
+      - name: Leer el canal
+        id: scrape
+        run: |
+          if [ ! -f data/posts.json ] || [ "${{ inputs.full }}" = "true" ]; then node scripts/scrape.mjs --full; else node scripts/scrape.mjs; fi
+      - name: Guardar datos
+        run: |
+          git config user.name "web-bot"
+          git config user.email "web-bot@users.noreply.github.com"
+          git add data/posts.json data/translations.json 2>/dev/null || git add data/posts.json
+          git diff --cached --quiet || (git commit -m "Datos del canal" && git push)
+      - name: Generar web
+        if: steps.scrape.outputs.added != '0' || github.event_name != 'schedule' || inputs.force
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          CF_BEACON: ${{ vars.CF_BEACON }}
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: node scripts/build.mjs
+      - name: Guardar traducciones
+        if: steps.scrape.outputs.added != '0' || github.event_name != 'schedule' || inputs.force
+        run: |
+          git add data/translations.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Traducciones" && git push)
+      - name: Crear proyecto en Cloudflare (solo la primera vez)
+        if: steps.scrape.outputs.added != '0' || github.event_name != 'schedule' || inputs.force
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages project create hacoo-links --production-branch=main || true
+      - name: Publicar en Cloudflare Pages
+        if: steps.scrape.outputs.added != '0' || github.event_name != 'schedule' || inputs.force
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=hacoo-links --branch=main --commit-dirty=true
