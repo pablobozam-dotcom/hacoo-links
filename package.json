@@ -1,0 +1,20 @@
+{
+  "name": "hacoo-links-espana",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "scrape": "node scripts/scrape.mjs",
+    "full": "node scripts/scrape.mjs --full",
+    "build": "node scripts/build.mjs",
+    "demo": "node scripts/fixture.mjs && PREVIEW=1 node scripts/build.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "cheerio": "^1.0.0",
+    "sharp": "^0.35.6"
+  },
+  "private": true
+}
