@@ -9,6 +9,10 @@ import { LOCALES } from './i18n.mjs';
 import { translateAll, saveCache, untranslated } from './translate.mjs';
 import { dedupe } from './dedupe.mjs';
 import { CAT_ICON, I } from './icons.mjs';
+import { EXTRA } from './guides-extra.mjs';
+
+// guías extra (SEO) por idioma
+for (const l of Object.keys(LOCALES)) if (EXTRA[l]) LOCALES[l].guides.push(...EXTRA[l]);
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -31,12 +35,12 @@ const routes = (l) => {
     brands: `${p}/${r.brands}/`, brand: (b) => `${p}/${r.brand}/${slugify(b)}/`, p: (x) => `${p}/p/${x.id}-${x.slug[l]}/`,
     search: `${p}/${r.search}/`, favs: `${p}/${r.favs}/`, bot: `${p}/${r.bot}/`, code: `${p}/${r.code}/`, guides: `${p}/${r.guides}/`,
     about: `${p}/${r.about}/`, contact: `${p}/${r.contact}/`,
-    guide: (key) => `${p}/${r.guides}/${L.guides.find((g) => g.key === key).slug}/`, legal: (k) => `${p}/${r[k]}/`,
+    guide: (key) => { const g = L.guides.find((x) => x.key === key); return g ? `${p}/${r.guides}/${g.slug}/` : null; }, legal: (k) => `${p}/${r[k]}/`,
   };
 };
 const RT = Object.fromEntries(LANGS.map((l) => [l, routes(l)]));
 // misma página en los otros idiomas (hreflang + selector)
-const alts = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(RT[l], l)]));
+const alts = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(RT[l], l)]).filter(([, u]) => u));
 
 // ---------- datos ----------
 const raw = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'posts.json'), 'utf8'));
@@ -371,8 +375,23 @@ ${members ? `<div class="rv"><b data-count="${Math.round(parseInt(members.replac
 </div></section>` }));
   }
 
+  // guías: tokens [[...]] → rutas, listas automáticas, relacionadas y datos estructurados
+  const relH = { es: 'Sigue leyendo', fr: 'Pour aller plus loin', de: 'Weiterlesen', pt: 'Continua a ler' }[l] || 'Guides';
+  const resolve = (html) => html.replace(/\[\[(\w+)(?::([\w-]+))?\]\]/g, (m, k, a) => {
+    if (k === 'g') return R.guide(a) || R.guides;
+    if (k === 'cat') return catsShown.includes(a) ? R.cat(a) : R.cats;
+    return { code: R.code, bot: R.bot, brands: R.brands, cats: R.cats, new: R.new, hot: R.hot, contact: R.contact, search: R.search, favs: R.favs }[k] || m;
+  });
+  const autoBlock = (g) => {
+    if (g.auto === 'brands') return `<ul class="gl">${brandsShown.slice(0, 16).map(([b]) => `<li><a href="${R.brand(b)}"><strong>${esc(b)}</strong><span>${num(brandCount[b])}</span></a></li>`).join('')}</ul>`;
+    if (g.auto === 'sneakers') { const top = posts.filter((p) => p.cat === 'zapatillas').sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 12); return top.length ? grid(top) : ''; }
+    return '';
+  };
   for (const g of L.guides) {
-    await out(R.guide(g.key), layout({ title: `${g.title} | ${T.siteName}`, desc: g.desc, pathname: R.guide(g.key), alt: alts((r) => r.guide(g.key)), body: `<section class="band"><div class="wrap narrow">${crumbs([[T.guidesH, R.guides], [g.short]])}<article class="prose"><h1>${esc(g.title)}</h1>${g.body}</article>${codeTicket(true)}</div></section>` }));
+    const rel = L.guides.filter((x) => x.key !== g.key).slice(0, 3);
+    const relBlock = `<h2>${relH}</h2><ul class="gl">${rel.map((x) => `<li><a href="${R.guide(x.key)}"><strong>${esc(x.title)}</strong><span>${esc(x.desc)}</span></a></li>`).join('')}</ul>`;
+    const ld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, inLanguage: L.htmlLang, datePublished: g.date || '2026-06-01', dateModified: NOW.toISOString().slice(0, 10), mainEntityOfPage: SITE.url + R.guide(g.key), author: { '@type': 'Organization', name: T.siteName, url: SITE.url }, publisher: { '@type': 'Organization', name: T.siteName, url: SITE.url } })}</script>`;
+    await out(R.guide(g.key), layout({ title: `${g.title} | ${T.siteName}`, desc: g.desc, pathname: R.guide(g.key), alt: alts((r) => r.guide(g.key)), body: `<section class="band"><div class="wrap narrow">${crumbs([[T.guidesH, R.guides], [g.short]])}<article class="prose"><h1>${esc(g.title)}</h1>${resolve(g.body)}${autoBlock(g)}${relBlock}</article>${codeTicket(true)}${ld}</div></section>` }));
   }
   for (const k of ['privacy', 'cookies']) {
     const lg = L.legal[k];
