@@ -47,8 +47,13 @@ jobs:
         run: |
           git config user.name "web-bot"
           git config user.email "web-bot@users.noreply.github.com"
-          git add data/posts.json data/translations.json 2>/dev/null || git add data/posts.json
-          git diff --cached --quiet || (git commit -m "Datos del canal" && git push)
+          git add data/posts.json
+          git add data/translations.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Datos del canal"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
       - name: Generar web
         if: steps.scrape.outputs.added != '0' || github.event_name != 'schedule' || inputs.force
         env:
@@ -60,7 +65,11 @@ jobs:
         if: steps.scrape.outputs.added != '0' || github.event_name != 'schedule' || inputs.force
         run: |
           git add data/translations.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Traducciones" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Traducciones"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
       - name: Crear proyecto en Cloudflare (solo la primera vez)
         if: steps.scrape.outputs.added != '0' || github.event_name != 'schedule' || inputs.force
         env:
