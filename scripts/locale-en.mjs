@@ -1,0 +1,83 @@
+// Versión en inglés (Europa: Reino Unido, Irlanda y resto de la UE). Mismo esquema que el resto de idiomas de i18n.mjs.
+import { SITE } from '../config.mjs';
+
+const C = SITE.code;
+const P = SITE.codePct;
+const O = SITE.owner;
+
+export const en = {
+  htmlLang: 'en-GB', og: 'en_GB', intl: 'en-GB', label: 'English', short: 'EN', country: 'Europe',
+  r: { about: 'about', contact: 'contact', new: 'new', hot: 'most-viewed', cats: 'categories', cat: 'category', brands: 'brands', brand: 'brand', search: 'search', favs: 'favourites', bot: 'bot', code: 'hacoo-discount-code', guides: 'guides', legal: 'legal-notice', aff: 'affiliate-links', privacy: 'privacy', cookies: 'cookies' },
+  cats: { 'zapatillas': ['sneakers', 'Sneakers'], 'zapatos-y-botas': ['shoes-and-boots', 'Shoes and boots'], 'sudaderas': ['sweatshirts', 'Sweatshirts'], 'chaquetas-y-abrigos': ['jackets-and-coats', 'Jackets and coats'], 'jerseys-y-punto': ['sweaters-and-knitwear', 'Sweaters and knitwear'], 'camisetas-y-polos': ['t-shirts-and-polos', 'T-shirts and polos'], 'pantalones': ['trousers', 'Trousers'], 'chandals-y-conjuntos': ['tracksuits-and-sets', 'Tracksuits and sets'], 'bolsos-y-mochilas': ['bags-and-backpacks', 'Bags and backpacks'], 'accesorios': ['accessories', 'Accessories'], 'electronica-y-belleza': ['tech-and-beauty', 'Tech and beauty'], 'otros': ['other', 'Other'] },
+  t: {
+    logoB: 'Europe', siteName: 'Hacoo Links Europe',
+    nav: ['New', 'Most viewed', 'Categories', 'Brands', 'Code'], channel: 'Channel',
+    searchPh: 'Search: samba, hoodie, north face…', heroPh: 'Search samba, puffer, bag…', searchBtn: 'Search', search: 'Search',
+    live: (n) => `<b>${n}</b> links · latest`, heroTitle: 'The Hacoo links for your next', rot: ['Samba', 'hoodie', 'North Face', 'jacket', 'cap', 'bag'],
+    lead: (m) => `What we post every day on Telegram for shoppers in the UK, France, Germany and Italy, with photos and neatly sorted. No more searching blind in the app.`,
+    leadNoCh: 'The best Hacoo links, with photos and sorted by item and brand. New ones every day.',
+    pop: ['Samba', 'The North Face', 'Ralph Lauren', 'Corteiz', 'Stone Island', 'Hoodie'],
+    views: 'views', inChannel: 'in the community', copy: 'Copy', copied: 'Copied!', copyShort: 'copy', codeLabel: `Code ${P}% off first order`,
+    latestH: 'Just <em>posted</em>', seeAll: 'See all', prev: 'Previous', next: 'Next',
+    stLinks: 'links with photos', stBrands: 'brands', stMembers: 'members on Telegram', stDay: 'new links a day',
+    hotH: 'Most <em>viewed</em>', hotAll: 'Full ranking', catsH: 'By <em>item</em>', all: 'All', linksN: (n) => `${n} links`, brandsH: 'Brands',
+    botKick: 'Telegram bot', botH: "Can't find it? Send a <em>photo</em>.", botP: 'Type the item or send a screenshot from Instagram or TikTok and the bot sends back the closest matches from the channel, with their links. Free and unlimited.', openBot: 'Open the bot',
+    chat1: 'Here are the closest matches 👇', faqH: 'Frequently asked <em>questions</em>', guidesH: 'Guides',
+    seeOn: 'View on Hacoo', seeOnAria: (t) => `View ${t} on Hacoo (affiliate link)`, save: 'Save', saved: 'Saved',
+    footAbout: 'The Hacoo links we post every day, sorted by category and brand. Last updated:',
+    footDisc: 'Some links are affiliate links: if you buy, we earn a small commission at no extra cost to you. We do not sell products or guarantee their authenticity. We are not affiliated with any of the brands mentioned.',
+    explore: 'Explore', help: 'Help', legalH: 'Legal', favs: 'Favourites', botSearch: 'Search bot', codeLink: 'Discount code', home: 'Home', bot: 'Bot',
+    skip: 'Skip to content', lang: 'Language', crumbs: 'Breadcrumbs', pages: 'Pages', page: 'page',
+    newT: 'New: the latest Hacoo links', newD: 'The latest Hacoo products we posted, from newest to oldest.', newH: 'New', newI: 'Everything we post, from newest to oldest.',
+    hotT: 'The most viewed Hacoo products this week', hotD: 'The Hacoo links with the most views this week.', hotH1: 'Most viewed this week', hotI: 'The channel posts with the most views in the last 7 days.',
+    catsT: 'Hacoo links by category', catsD: 'Sneakers, hoodies, jackets, bags and more: all Hacoo links by type of item.', catsH1: 'Categories', catsI: 'Pick the type of item you are after.',
+    catT: (c, n) => `${c} on Hacoo: ${n} links with photos`, catD: (c, n) => `${n} ${c.toLowerCase()} links on Hacoo with photos and direct links, updated every day.`, catH1: (c) => `${c} on Hacoo`, catI: (c, n) => `${n} links, from newest to oldest.`,
+    brandsT: 'Brands on Hacoo: links by brand', brandsD: 'All the clothing and sneaker brands we post.', brandsH1: 'Brands', brandsI: (n) => `${n} sports, streetwear and fashion brands. Luxury brands do not get their own page, but you can find them with the <a href="{search}">search</a>.`,
+    brandT: (b, n) => `${b} on Hacoo: ${n} links with photos`, brandD: (b) => `${b} links on Hacoo with photos and direct links.`, brandH1: (b) => `${b} on Hacoo`, brandI: (b, n) => `${n} ${b}-style products. They are sold by Hacoo sellers, not by the brand's official store.`,
+    published: 'Posted on', viewsCh: 'views on Telegram', aff: 'Affiliate link: if you buy, we earn a small commission and it costs you the same.', similar: 'Find similar items', seePost: 'See the post',
+    warn: "Product from a Hacoo seller. We don't guarantee it is an original from the brand; check the size chart and reviews before buying.", related: 'You may also like', more: (c) => `More ${c.toLowerCase()}`,
+    pT: (t) => `${t} on Hacoo: direct link with photo`, pD: (t, d) => `${t} on Hacoo: photo, direct link and code ${C} for ${P}% off your first order. Posted on ${d}.`,
+    searchT: 'Search Hacoo links', searchD: 'Search all Hacoo links by item, brand or model.', searchPh2: 'Samba, stussy hoodie, puffer…', everything: 'Everything',
+    notFoundH: 'Not on the site yet…', notFoundP: 'Ask the bot: it also searches by photo and shows you the closest matches.', searchBot: 'Search with the bot',
+    favsT: 'Your favourites', favsP: 'They stay in this browser. Tap the heart on any product to save it.', favsEmpty: "You haven't saved anything yet", seeNew: 'See what is new',
+    botT: 'Hacoo bot on Telegram: search by photo', botD: 'Find any Hacoo item by typing its name or sending a photo to our Telegram bot. Free.', botH1: 'The bot that searches for you (even by photo)',
+    botBody: '<p>Finding one item by scrolling through thousands of products is impossible. So we built a Telegram bot:</p><ol><li>Open the bot and tap <strong>Start</strong>.</li><li>Send a screenshot of an item you saw on Instagram or TikTok (or type its name).</li><li>It sends back the closest products, with photo and link.</li></ol><p>It is free and unlimited.</p>',
+    guidesT: 'Guides to buying on Hacoo', guidesD: 'How to buy on Hacoo, delivery times, customs and whether it is reliable.',
+    e404T: 'Page not found', e404H: 'This link is no longer here', e404P: 'The product may have been removed. Try searching for it:', what: 'What are you looking for?',
+    homeT: (n) => 'Hacoo Links Europe: the best Hacoo links with photos', homeD: (n) => `${n} Hacoo links with photos, sorted by item and brand and updated every day. Code ${C}: ${P}% off your first order.`,
+    rel: { now: 'just now', min: (n) => `${n} min ago`, h: (n) => `${n} h ago`, yday: 'yesterday', days: (n) => `${n} days ago` },
+    toast: 'New', results: (n, q) => `${n} results${q ? ` for “${q}”` : ''}`, searching: 'Searching…', typeIt: 'Type what you are looking for.', moreBtn: 'Show more',
+    chatFile: 'tiktok_screenshot.jpg', down: 'Scroll down',
+  },
+  about: {
+    nav: 'About us', title: 'About us', desc: 'Who we are: the best Hacoo links with photos, sorted and updated every day.',
+    h1: 'We find the best of Hacoo so you do not have to search', lead: 'We are the team behind the Hacoo Links Telegram channels. Every day we go through hundreds of products and keep only the ones worth your time.',
+    doH: 'What we do', do: [['We search', 'We go through the app, stores and channels every day to find the most requested items.'], ['We sort', 'Every product has its photo, category and brand, so you find it in seconds.'], ['We post', '20 to 30 new links a day, with the direct link to the app.'], ['You save', `With code ${C} you get ${P}% off your first order.`]],
+    notH: 'What we do not do', not: ['We do not sell anything: buying, payment and delivery all happen in the Hacoo app.', 'We are not the official website of Hacoo or of any brand.', 'We do not charge to feature products: we choose what we post.'],
+    ctaH: 'Join the community', ctaP: 'Links come out first on Telegram. Join us so you never miss one.',
+  },
+  contact: {
+    nav: 'Contact', title: 'Contact', desc: 'Message us on Telegram about a broken link, a product to look for or any other question.',
+    h1: 'Shall we talk?', lead: 'A link that does not work, a product you want us to find or anything else? Message us on Telegram and we will reply as soon as we can.',
+    btn: 'Message us on Telegram', reasons: [['Broken link', 'Tell us which product and we will replace it.'], ['Find a product', 'Send a photo and we will look for it.'], ['Collaborations', 'Brands, creators and proposals.']],
+    beforeH: 'Before you write', before: [['Orders, payments and delivery', 'Hacoo handles these: contact them from the help section of the app.'], ['The discount code', 'See how to use it in our guide.'], ["Can't find a product", 'Try the bot first: it also searches by photo.']],
+  },
+  faq: [
+    ['Does this site sell products?', 'No. We collect links to products from the Hacoo app. Buying, payment and delivery are handled by Hacoo.'],
+    ['Are there new links every day?', 'Yes, the site updates itself several times a day with 20 to 30 new products.'],
+    [`How does the code ${C} work?`, `Enter it at checkout on your first Hacoo order to get ${P}% off.`],
+    ["I can't find what I'm looking for", 'Send a photo to our Telegram bot: it shows you the closest matches.'],
+  ],
+  code: { title: `Hacoo discount code: ${C} (${P}% off your first order)`, desc: `Use the code ${C} on Hacoo and get ${P}% off your first order.`, body: `<h2>How to use it</h2><ol><li>Add your items to the Hacoo basket.</li><li>At checkout, look for the “coupon” or “promo code” field.</li><li>Enter <strong>${C}</strong> and check that the discount shows before you pay.</li></ol><h2>Not working?</h2><ul><li>It is for the <strong>first order</strong> of a new account.</li><li>Type it in capitals with no spaces.</li><li>Some flash deals cannot be combined with coupons.</li></ul><p>The terms are set by Hacoo and may change.</p>` },
+  guides: [
+    { key: 'buy', slug: 'how-to-buy-on-hacoo', title: 'How to buy on Hacoo from the UK and Europe, step by step', short: 'How to buy on Hacoo', desc: 'How to use a Hacoo link, apply the discount code and track your order from the UK or Europe.', body: `<p>Hacoo is a shopping app where sellers, mostly from China, offer clothes, sneakers and accessories at low prices. We do not sell anything: we find products and share the direct link.</p><h2>1. Open the link</h2><p>Tap <strong>View on Hacoo</strong>. If you have the app, it opens on the product; if not, it takes you to the app store or the Hacoo website.</p><h2>2. Create your account</h2><p>With email, Google or Apple. Check that the delivery country is correct (UK, France, Germany, Italy…).</p><h2>3. Choose size and colour</h2><p>Look at the seller's size chart: Asian sizes often run small.</p><h2>4. Apply the code ${C}</h2><p>In the coupon field at checkout: ${P}% off your first order.</p><h2>5. Pay and track your order</h2><p>Tracking is in the app. Allow anything from one to several weeks.</p>` },
+    { key: 'ship', slug: 'hacoo-delivery-uk-europe', title: 'Hacoo delivery to the UK and Europe: times, customs and tracking', short: 'Delivery to the UK and Europe', desc: 'How long a Hacoo order takes to arrive in the UK or the EU, what happens with customs and how to track it.', body: `<h2>How long does it take?</h2><p>It depends on the seller and the shipping option. As a guide, most orders take between 7 and 20 days; longer during Black Friday and the holidays.</p><h2>Do I have to pay customs?</h2><p>In the EU, purchases from outside the EU have been subject to VAT whatever the amount since July 2021. In the UK, VAT is generally charged at checkout on smaller orders, and larger ones can also face customs duty. Always check the final price in the app. If someone asks you to pay on delivery, make sure the request is genuine.</p><h2>Tracking</h2><p>It is in your order inside the app. It is normal for it not to move in the first few days.</p>` },
+    { key: 'trust', slug: 'is-hacoo-legit', title: 'Is Hacoo legit? What to know before you buy', short: 'Is Hacoo legit?', desc: 'An honest opinion on Hacoo: quality, sizes, delivery and returns.', body: `<p>Most orders arrive, but it is worth knowing a few things.</p><h2>Quality</h2><p>It varies by seller. Look at buyers' photos and reviews.</p><h2>Branded products</h2><p>Hacoo is a marketplace of independent sellers. Many products are <strong>inspired by</strong> well-known items and are not originals. We do not guarantee authenticity: if you want an original, buy it from the official store.</p><h2>Sizes</h2><p>They tend to run smaller than European sizes.</p><h2>Returns</h2><p>They are handled in the app. Keep photos of the parcel when it arrives.</p>` },
+  ],
+  legal: {
+    legal: { title: 'Legal notice', body: `<ul><li><strong>Owner:</strong> ${O.name}, self-employed (Spain)</li><li><strong>Tax ID:</strong> ${O.nif}</li><li><strong>Address:</strong> ${O.city}</li><li><strong>Contact:</strong> ${O.email}</li><li><strong>Hosting:</strong> Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</li></ul><h2>Purpose</h2><p>This site collects links to products in the Hacoo app. We do not sell any products, we do not handle orders or payments, and we have no corporate relationship with Hacoo.</p><h2>Brands</h2><p>Brand names are used only to describe products and belong to their owners. We do not state that products are original or authorised. If you own a brand and want something removed, write to ${O.email}.</p>` },
+    aff: { title: 'Affiliate links and who we are', body: `<p>We are the team behind the Hacoo Links España and Hacoo Links Europe Telegram channels.</p><h2>How we make money</h2><p>The “View on Hacoo” buttons are <strong>affiliate links</strong>: if you buy, Hacoo pays us a small commission. The price is the same for you.</p><h2>What we do not do</h2><p>We do not sell products, we do not charge to feature products and we do not guarantee the authenticity of what Hacoo sellers offer.</p>` },
+    privacy: { title: 'Privacy policy', body: `<p><strong>Controller:</strong> ${SITE.name} · contact via <a href="${SITE.contactUrl}" rel="noopener">our Telegram channel</a></p><h2>What we do</h2><p>This site only shares links to Hacoo products. We do not buy or sell products, we do not handle orders, payments or delivery, and we have no access to your purchases.</p><h2>Problem with an order</h2><p>Any issue with a purchase (delays, returns, refunds, faulty product…) is handled directly with Hacoo from your account in the app.</p><h2>Personal data</h2><p>This site has no forms or accounts and does not collect personal data. Favourites are stored only in your browser.</p><h2>Statistics</h2><p>We use Cloudflare Web Analytics, which measures visits in aggregate, without cookies and without identifying anyone.</p><h2>Need help?</h2><p>Write to us on <a href="${SITE.contactUrl}" rel="noopener">our Telegram channel</a>. You can also complain to your data protection authority (AEPD in Spain, ICO in the UK, CNIL in France).</p>` },
+    cookies: { title: 'Cookies', body: '<p>This site <strong>does not use</strong> advertising or tracking cookies, so there is no cookie banner. We only use your browser\'s local storage to remember your favourites.</p><p>When you tap “View on Hacoo” you leave this site; Hacoo uses its own cookies.</p>' },
+  },
+};

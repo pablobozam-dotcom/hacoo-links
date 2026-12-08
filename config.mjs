@@ -1,3 +1,4 @@
+const EU_CHANNEL = 'https://t.me/liens_hacoo_france'; // canal "Hacoo Links Europe"; cambiar al nuevo @ cuando se renombre
 // Ajustes de la web. Lo único que hay que tocar a mano.
 export const SITE = {
   name: 'Hacoo Links España',
@@ -31,8 +32,11 @@ export const SITE = {
   // members: suscriptores a mostrar (null = no se muestra)
   langs: {
     es: { enabled: true, channelUrl: 'https://t.me/hacoolinkssesp', members: '116.000', whatsappUrl: 'https://whatsapp.com/channel/0029Vb9L0qqKgsNjx3YT2y0R' },
-    fr: { enabled: true, channelUrl: 'https://t.me/liens_hacoo_france', members: null },
-    de: { enabled: false, channelUrl: null, members: null },
+    // Canal europeo en inglés (Italia, Francia, Alemania y Reino Unido). Al renombrar el canal, cambiar solo EU_CHANNEL.
+    fr: { enabled: true, channelUrl: EU_CHANNEL, members: null },
+    en: { enabled: true, channelUrl: EU_CHANNEL, members: null },
+    de: { enabled: true, channelUrl: EU_CHANNEL, members: null },
+    it: { enabled: true, channelUrl: EU_CHANNEL, members: null },
     pt: { enabled: false, channelUrl: null, members: null },
   },
 };

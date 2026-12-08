@@ -1,5 +1,7 @@
 // Textos, rutas y contenidos de cada idioma.
 import { SITE } from '../config.mjs';
+import { en } from './locale-en.mjs';
+import { it } from './locale-it.mjs';
 
 const C = SITE.code;
 const P = SITE.codePct;
@@ -156,11 +158,14 @@ export const LOCALES = {
     ],
     legal: {
       legal: { title: 'Mentions légales', body: `<ul><li><strong>Éditeur :</strong> ${O.name}, travailleur indépendant (Espagne)</li><li><strong>NIF :</strong> ${O.nif}</li><li><strong>Adresse :</strong> ${O.city}</li><li><strong>Contact :</strong> ${O.email}</li><li><strong>Hébergement :</strong> Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis</li></ul><h2>Objet</h2><p>Ce site rassemble des liens vers des produits de l'appli Hacoo. Nous ne vendons aucun produit, ne gérons ni commandes ni paiements, et n'avons aucun lien capitalistique avec Hacoo.</p><h2>Marques</h2><p>Les noms de marques servent uniquement à décrire les produits et appartiennent à leurs titulaires. Nous n'affirmons pas que les produits sont originaux ou autorisés. Titulaire d'une marque ? Écris-nous à ${O.email} pour demander un retrait.</p>` },
-      aff: { title: 'Liens affiliés et qui sommes-nous', body: `<p>Nous sommes l'équipe derrière les canaux Telegram Hacoo Links España et Hacoo Liens France.</p><h2>Comment nous gagnons de l'argent</h2><p>Les boutons « Voir sur Hacoo » sont des <strong>liens affiliés</strong> : si tu achètes, Hacoo nous verse une petite commission. Le prix reste le même pour toi.</p><h2>Ce que nous ne faisons pas</h2><p>Nous ne vendons pas de produits et ne garantissons pas l'authenticité de ce que vendent les vendeurs Hacoo.</p>` },
+      aff: { title: 'Liens affiliés et qui sommes-nous', body: `<p>Nous sommes l'équipe derrière les canaux Telegram Hacoo Links España et Hacoo Links Europe.</p><h2>Comment nous gagnons de l'argent</h2><p>Les boutons « Voir sur Hacoo » sont des <strong>liens affiliés</strong> : si tu achètes, Hacoo nous verse une petite commission. Le prix reste le même pour toi.</p><h2>Ce que nous ne faisons pas</h2><p>Nous ne vendons pas de produits et ne garantissons pas l'authenticité de ce que vendent les vendeurs Hacoo.</p>` },
       privacy: { title: 'Politique de confidentialité', body: `<p><strong>Responsable :</strong> ${SITE.name} · contact via <a href="${SITE.contactUrl}" rel="noopener">notre canal Telegram</a></p><h2>Ce que nous faisons</h2><p>Ce site partage uniquement des liens vers des produits Hacoo. Nous ne vendons ni n’achetons de produits, nous ne gérons ni commandes, ni paiements, ni livraisons, et nous n’avons pas accès à tes achats.</p><h2>Problème avec une commande</h2><p>Tout problème lié à un achat (retard, retour, remboursement, produit défectueux…) se règle directement avec Hacoo depuis ton compte dans l’application.</p><h2>Données personnelles</h2><p>Ce site n’a ni formulaire ni compte et ne collecte aucune donnée personnelle. Les favoris restent dans ton navigateur.</p><h2>Statistiques</h2><p>Nous utilisons Cloudflare Web Analytics, sans cookies et sans identifier personne.</p><h2>Besoin d’aide ?</h2><p>Écris-nous sur <a href="${SITE.contactUrl}" rel="noopener">notre canal Telegram</a>. Tu peux aussi saisir l’autorité de protection des données (AEPD en Espagne, CNIL en France).</p>` },
       cookies: { title: 'Cookies', body: "<p>Ce site <strong>n'utilise pas de cookies</strong> publicitaires ou de suivi : pas de bannière. Seul le stockage local du navigateur sert à mémoriser tes favoris.</p><p>En cliquant sur « Voir sur Hacoo », tu quittes le site ; Hacoo utilise ses propres cookies.</p>" },
     },
   },
+
+  en,
+  it,
 
   // ───────────────────────── DEUTSCH ─────────────────────────
   de: {

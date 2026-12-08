@@ -1,4 +1,4 @@
-// Traduce los títulos del canal (español) a fr / de / pt.
+// Traduce los títulos del canal (español) a fr / en / it / de / pt.
 // 1) Diccionario propio de prendas (gratis, instantáneo).
 // 2) Si queda alguna palabra sin traducir y existe DEEPL_API_KEY, se usa DeepL (con caché en data/translations.json).
 import fs from 'node:fs/promises';
@@ -43,6 +43,38 @@ const D = {
     'con cremallera': 'mit Reißverschluss', 'de mujer': 'Damen', 'mujer': 'Damen', 'hombre': 'Herren', 'nino': 'Kinder', 'retro': 'Retro', 'nuevo': 'neu', 'nuevos': 'neue', 'mundial': 'WM', 'espana': 'Spanien', 'ano nuevo': 'Neujahr', 'animal print': 'Animal-Print', 'desgastada': 'Washed', 'de piel': 'aus Leder', 'de punto': 'Strick', 'de invierno': 'Winter', 'altas y bajas': 'High und Low', 'venta oculta': 'versteckter Verkauf',
     'varios colores': 'mehrere Farben', 'nuevos colores': 'neue Farben', 'colores': 'Farben', 'varios tipos': 'mehrere Modelle', 'en varios colores': 'in mehreren Farben', 'y': 'und', 'de': 'von', 'con': 'mit', 'en': 'in',
   },
+  en: {
+    'camisas manga corta': 'Short sleeve shirts', 'manga corta': 'short sleeve', 'manga larga': 'long sleeve', 'sin mangas': 'sleeveless', 'sin manga': 'sleeveless', 'camisas': 'Shirts', 'camisetas': 'T-shirts', 'polos': 'Polo shirts', 'gorras': 'Caps', 'zueco': 'Clog', 'calzoncillos': 'Boxers', 'sudaderas sin capucha': 'Sweatshirts without hood', 'sin capucha': 'without hood', 'de cuero': 'leather', 'cuero': 'leather', 'ante': 'suede', 'invierno': 'winter', 'bomber': 'bomber', 'chaquetilla': 'Short jacket', 'varios modelos': 'several styles', 'varios estilos': 'several styles', 'todos los colores': 'all colours', 'varios equipos': 'several teams', 'futbol': 'football', 'de deporte': 'sports', 'con y sin reflectante': 'with or without reflective', 'para entrada de tipo c': 'for USB-C', 'punto': 'knit', 'de pana': 'corduroy', 'lista': 'List', 'bermuda': 'Bermuda', 'calzonas': 'Shorts', 'banadores': 'Swim shorts', 'relojes': 'Watches', 'bolsa de viaje': 'Travel bag', 'bolsa': 'Bag', 'mando': 'Controller', 'mandos': 'Controllers', 'altavoces': 'Speakers', 'vestido': 'Dress', 'equipacion': 'Kit', 'equipaciones': 'Kits', 'entrenamiento': 'training', 'cortas': 'short', 'baratos': 'cheap',
+    'zapatillas': 'Sneakers', 'zapatilla': 'Sneaker', 'zapatos': 'Shoes', 'zapato': 'Shoe', 'botas de invierno': 'Winter boots', 'botas': 'Boots', 'botines': 'Ankle boots', 'zuecos': 'Clogs', 'chanclas': 'Slides', 'sandalias': 'Sandals',
+    'sudadera con capucha': 'Hoodie', 'sudadera zip': 'Zip hoodie', 'sudadera half zip': 'Half-zip sweatshirt', 'sudadera desgastada': 'Washed sweatshirt', 'sudadera': 'Sweatshirt', 'sudaderas': 'Sweatshirts', 'hoodie': 'Hoodie',
+    'chaqueta de punto': 'Knit cardigan', 'chaqueta de piel': 'Leather jacket', 'chaqueta de ante': 'Suede jacket', 'chaqueta vaquera': 'Denim jacket', 'chaqueta pana': 'Corduroy jacket', 'chaqueta retro': 'Retro jacket', 'chaqueta': 'Jacket', 'chaquetas': 'Jackets',
+    'chaqueton': 'Puffer jacket', 'abrigo': 'Coat', 'cazadora de cuero': 'Leather jacket', 'cazadora': 'Jacket', 'cortavientos': 'Windbreaker', 'plumas': 'Puffer jacket', 'parka': 'Parka', 'forro polar': 'Fleece', 'blazer': 'Blazer', 'chaleco': 'Vest',
+    'jersey de punto': 'Knit sweater', 'jersey de rombos': 'Argyle sweater', 'jersey de mujer': "Women's sweater", 'jersey': 'Sweater', 'cardigan': 'Cardigan',
+    'camiseta manga larga': 'Long sleeve T-shirt', 'camiseta gym': 'Gym T-shirt', 'camiseta': 'T-shirt', 'polo manga larga': 'Long sleeve polo', 'polo': 'Polo', 'camisa': 'Shirt', 'blusa bordada': 'Embroidered blouse', 'blusa': 'Blouse', 'top': 'Top',
+    'pantalon de chandal': 'Joggers', 'pantalon chandal': 'Joggers', 'pantalones vaqueros': 'Jeans', 'pantalon vaquero': 'Jeans', 'vaqueros': 'Jeans', 'pantalones': 'Trousers', 'pantalon': 'Trousers', 'shorts': 'Shorts', 'banador': 'Swim shorts', 'falda': 'Skirt', 'calzoncillo': 'Boxer', 'calcetines': 'Socks',
+    'chandal': 'Tracksuit', 'conjunto': 'Set', 'conjuntos': 'Sets',
+    'bolso de piel': 'Leather bag', 'bolso': 'Bag', 'bolsos': 'Bags', 'mochila': 'Backpack', 'cartera': 'Wallet', 'rinonera': 'Belt bag', 'bandolera': 'Crossbody bag', 'maleta': 'Suitcase',
+    'gafas de sol': 'Sunglasses', 'gafas': 'Glasses', 'gorro': 'Beanie', 'gorra': 'Cap', 'bufanda': 'Scarf', 'cinturon': 'Belt', 'guantes': 'Gloves', 'pasamontanas': 'Balaclava', 'reloj': 'Watch', 'collar': 'Necklace', 'pulsera': 'Bracelet',
+    'secador': 'Hair dryer', 'altavoz': 'Speaker', 'auriculares': 'Headphones', 'perfume': 'Perfume', 'producto': 'Product',
+    'con cremallera': 'zip-up', 'de mujer': "women's", 'mujer': "women's", 'hombre': "men's", 'nino': 'kids', 'retro': 'retro', 'nuevo': 'new', 'nuevos': 'new', 'mundial': 'World Cup', 'espana': 'Spain', 'ano nuevo': 'New Year', 'animal print': 'animal print', 'desgastada': 'washed', 'de piel': 'leather', 'de punto': 'knit', 'de invierno': 'winter', 'altas y bajas': 'high and low', 'venta oculta': 'hidden sale',
+    'varios colores': 'several colours', 'nuevos colores': 'new colours', 'colores': 'colours', 'varios tipos': 'several styles', 'en varios colores': 'in several colours', 'y': 'and', 'de': '', 'con': 'with', 'en': 'in',
+  },
+  it: {
+    'camisas manga corta': 'Camicie a maniche corte', 'manga corta': 'maniche corte', 'manga larga': 'manica lunga', 'sin mangas': 'senza maniche', 'sin manga': 'senza maniche', 'camisas': 'Camicie', 'camisetas': 'T-shirt', 'polos': 'Polo', 'gorras': 'Cappellini', 'zueco': 'Zoccolo', 'calzoncillos': 'Boxer', 'sudaderas sin capucha': 'Felpe senza cappuccio', 'sin capucha': 'senza cappuccio', 'de cuero': 'in pelle', 'cuero': 'pelle', 'ante': 'camoscio', 'invierno': 'inverno', 'bomber': 'bomber', 'chaquetilla': 'Giacchetto', 'varios modelos': 'vari modelli', 'varios estilos': 'vari stili', 'todos los colores': 'tutti i colori', 'varios equipos': 'varie squadre', 'futbol': 'calcio', 'de deporte': 'sportivo', 'con y sin reflectante': 'con o senza riflettente', 'para entrada de tipo c': 'per USB-C', 'punto': 'maglia', 'de pana': 'in velluto a coste', 'lista': 'Elenco', 'bermuda': 'Bermuda', 'calzonas': 'Pantaloncini', 'banadores': 'Costumi da bagno', 'relojes': 'Orologi', 'bolsa de viaje': 'Borsone', 'bolsa': 'Borsa', 'mando': 'Controller', 'mandos': 'Controller', 'altavoces': 'Casse', 'vestido': 'Vestito', 'equipacion': 'Maglia', 'equipaciones': 'Maglie', 'entrenamiento': 'allenamento', 'cortas': 'corti', 'baratos': 'economici',
+    'zapatillas': 'Sneakers', 'zapatilla': 'Sneaker', 'zapatos': 'Scarpe', 'zapato': 'Scarpa', 'botas de invierno': 'Stivali invernali', 'botas': 'Stivali', 'botines': 'Stivaletti', 'zuecos': 'Zoccoli', 'chanclas': 'Ciabatte', 'sandalias': 'Sandali',
+    'sudadera con capucha': 'Felpa con cappuccio', 'sudadera zip': 'Felpa con zip', 'sudadera half zip': 'Felpa half zip', 'sudadera desgastada': 'Felpa vintage', 'sudadera': 'Felpa', 'sudaderas': 'Felpe', 'hoodie': 'Hoodie',
+    'chaqueta de punto': 'Cardigan in maglia', 'chaqueta de piel': 'Giacca in pelle', 'chaqueta de ante': 'Giacca in camoscio', 'chaqueta vaquera': 'Giacca di jeans', 'chaqueta pana': 'Giacca in velluto', 'chaqueta retro': 'Giacca retrò', 'chaqueta': 'Giacca', 'chaquetas': 'Giacche',
+    'chaqueton': 'Piumino', 'abrigo': 'Cappotto', 'cazadora de cuero': 'Giubbotto in pelle', 'cazadora': 'Giubbotto', 'cortavientos': 'Antivento', 'plumas': 'Piumino', 'parka': 'Parka', 'forro polar': 'Pile', 'blazer': 'Blazer', 'chaleco': 'Gilet',
+    'jersey de punto': 'Maglione in maglia', 'jersey de rombos': 'Maglione a rombi', 'jersey de mujer': 'Maglione donna', 'jersey': 'Maglione', 'cardigan': 'Cardigan',
+    'camiseta manga larga': 'T-shirt a manica lunga', 'camiseta gym': 'T-shirt sportiva', 'camiseta': 'T-shirt', 'polo manga larga': 'Polo a manica lunga', 'polo': 'Polo', 'camisa': 'Camicia', 'blusa bordada': 'Camicetta ricamata', 'blusa': 'Camicetta', 'top': 'Top',
+    'pantalon de chandal': 'Pantaloni della tuta', 'pantalon chandal': 'Pantaloni della tuta', 'pantalones vaqueros': 'Jeans', 'pantalon vaquero': 'Jeans', 'vaqueros': 'Jeans', 'pantalones': 'Pantaloni', 'pantalon': 'Pantaloni', 'shorts': 'Pantaloncini', 'banador': 'Costume da bagno', 'falda': 'Gonna', 'calzoncillo': 'Boxer', 'calcetines': 'Calze',
+    'chandal': 'Tuta', 'conjunto': 'Completo', 'conjuntos': 'Completi',
+    'bolso de piel': 'Borsa in pelle', 'bolso': 'Borsa', 'bolsos': 'Borse', 'mochila': 'Zaino', 'cartera': 'Portafoglio', 'rinonera': 'Marsupio', 'bandolera': 'Tracolla', 'maleta': 'Valigia',
+    'gafas de sol': 'Occhiali da sole', 'gafas': 'Occhiali', 'gorro': 'Berretto', 'gorra': 'Cappellino', 'bufanda': 'Sciarpa', 'cinturon': 'Cintura', 'guantes': 'Guanti', 'pasamontanas': 'Passamontagna', 'reloj': 'Orologio', 'collar': 'Collana', 'pulsera': 'Bracciale',
+    'secador': 'Asciugacapelli', 'altavoz': 'Cassa', 'auriculares': 'Auricolari', 'perfume': 'Profumo', 'producto': 'Prodotto',
+    'con cremallera': 'con zip', 'de mujer': 'donna', 'mujer': 'donna', 'hombre': 'uomo', 'nino': 'bambino', 'retro': 'retrò', 'nuevo': 'nuovo', 'nuevos': 'nuovi', 'mundial': 'Mondiale', 'espana': 'Spagna', 'ano nuevo': 'Capodanno', 'animal print': 'animalier', 'desgastada': 'vintage', 'de piel': 'in pelle', 'de punto': 'in maglia', 'de invierno': 'invernale', 'altas y bajas': 'alte e basse', 'venta oculta': 'vendita nascosta',
+    'varios colores': 'vari colori', 'nuevos colores': 'nuovi colori', 'colores': 'colori', 'varios tipos': 'vari modelli', 'en varios colores': 'in vari colori', 'y': 'e', 'de': 'di', 'con': 'con', 'en': 'in',
+  },
   pt: {
     'camisas manga corta': 'Camisas de manga curta', 'manga corta': 'manga curta', 'manga larga': 'Manga comprida', 'sin mangas': 'sem mangas', 'sin manga': 'sem mangas', 'camisas': 'Camisas', 'camisetas': 'T-shirts', 'polos': 'Polos', 'gorras': 'Bonés', 'zueco': 'Soca', 'calzoncillos': 'Boxers', 'sudaderas sin capucha': 'Sweats sem capuz', 'sin capucha': 'sem capuz', 'de cuero': 'de couro', 'cuero': 'couro', 'ante': 'camurça', 'invierno': 'inverno', 'bomber': 'bomber', 'chaquetilla': 'Casaco curto', 'varios modelos': 'vários modelos', 'varios estilos': 'vários estilos', 'todos los colores': 'todas as cores', 'varios equipos': 'várias equipas', 'futbol': 'futebol', 'de deporte': 'de desporto', 'con y sin reflectante': 'com e sem refletor', 'para entrada de tipo c': 'para USB-C', 'punto': 'malha', 'de pana': 'de bombazina', 'lista': 'Lista', 'bermuda': 'Bermudas', 'calzonas': 'Calções', 'banadores': 'Calções de banho', 'relojes': 'Relógios', 'bolsa de viaje': 'Saco de viagem', 'bolsa': 'Saco', 'mando': 'Comando', 'mandos': 'Comandos', 'altavoces': 'Colunas', 'vestido': 'Vestido', 'equipacion': 'Equipamento', 'equipaciones': 'Equipamentos', 'entrenamiento': 'treino', 'cortas': 'curtas', 'baratos': 'baratos', 
     'zapatillas': 'Sapatilhas', 'zapatilla': 'Sapatilha', 'zapatos': 'Sapatos', 'zapato': 'Sapato', 'botas de invierno': 'Botas de inverno', 'botas': 'Botas', 'botines': 'Botins', 'zuecos': 'Socas', 'chanclas': 'Chinelos', 'sandalias': 'Sandálias',
@@ -65,7 +97,7 @@ const D = {
 const SPANISH_HINT = /\b(con|para|manga|larga|corta|nuevo|nueva|varios|colores|mujer|hombre|piel|punto|invierno|verano|bordad[ao]|desgastad[ao]|rombos|cuero|pana|sin|los|las)\b/i;
 
 const sorted = Object.fromEntries(Object.entries(D).map(([l, d]) => [l, Object.entries(d).sort((a, b) => b[0].split(' ').length - a[0].split(' ').length || b[0].length - a[0].length)]));
-const PROPER = new Set(['Espagne', 'Espanha', 'Nouvel An', 'Ano Novo', 'Coupe du monde', 'Mundial']);
+const PROPER = new Set(['Spain', 'Spagna', 'New Year', 'Capodanno', 'World Cup', 'Mondiale', 'Espagne', 'Espanha', 'Nouvel An', 'Ano Novo', 'Coupe du monde', 'Mundial']);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export function dictTranslate(title, lang, brand) {
@@ -99,7 +131,7 @@ async function loadCache() {
 }
 export async function saveCache() { if (cache) { await fs.mkdir(path.dirname(CACHE_FILE), { recursive: true }); await fs.writeFile(CACHE_FILE, JSON.stringify(cache)); } }
 
-const DEEPL_LANG = { fr: 'FR', de: 'DE', pt: 'PT-PT' };
+const DEEPL_LANG = { fr: 'FR', en: 'EN-GB', it: 'IT', de: 'DE', pt: 'PT-PT' };
 async function deepl(texts, lang) {
   const key = process.env.DEEPL_API_KEY;
   if (!key || !texts.length) return null;

@@ -376,7 +376,7 @@ ${members ? `<div class="rv"><b data-count="${Math.round(parseInt(members.replac
   }
 
   // guías: tokens [[...]] → rutas, listas automáticas, relacionadas y datos estructurados
-  const relH = { es: 'Sigue leyendo', fr: 'Pour aller plus loin', de: 'Weiterlesen', pt: 'Continua a ler' }[l] || 'Guides';
+  const relH = { es: 'Sigue leyendo', fr: 'Pour aller plus loin', en: 'Keep reading', it: 'Continua a leggere', de: 'Weiterlesen', pt: 'Continua a ler' }[l] || 'Guides';
   const resolve = (html) => html.replace(/\[\[(\w+)(?::([\w-]+))?\]\]/g, (m, k, a) => {
     if (k === 'g') return R.guide(a) || R.guides;
     if (k === 'cat') return catsShown.includes(a) ? R.cat(a) : R.cats;

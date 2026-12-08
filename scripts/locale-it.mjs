@@ -1,0 +1,83 @@
+// Versión en italiano. Mismo esquema que el resto de idiomas de i18n.mjs.
+import { SITE } from '../config.mjs';
+
+const C = SITE.code;
+const P = SITE.codePct;
+const O = SITE.owner;
+
+export const it = {
+  htmlLang: 'it-IT', og: 'it_IT', intl: 'it-IT', label: 'Italiano', short: 'IT', country: 'Italia',
+  r: { about: 'chi-siamo', contact: 'contatti', new: 'novita', hot: 'i-piu-visti', cats: 'categorie', cat: 'categoria', brands: 'marchi', brand: 'marchio', search: 'cerca', favs: 'preferiti', bot: 'bot', code: 'codice-sconto-hacoo', guides: 'guide', legal: 'note-legali', aff: 'link-affiliati', privacy: 'privacy', cookies: 'cookie' },
+  cats: { 'zapatillas': ['sneakers', 'Sneakers'], 'zapatos-y-botas': ['scarpe-e-stivali', 'Scarpe e stivali'], 'sudaderas': ['felpe', 'Felpe'], 'chaquetas-y-abrigos': ['giacche-e-cappotti', 'Giacche e cappotti'], 'jerseys-y-punto': ['maglioni-e-maglieria', 'Maglioni e maglieria'], 'camisetas-y-polos': ['t-shirt-e-polo', 'T-shirt e polo'], 'pantalones': ['pantaloni', 'Pantaloni'], 'chandals-y-conjuntos': ['tute-e-completi', 'Tute e completi'], 'bolsos-y-mochilas': ['borse-e-zaini', 'Borse e zaini'], 'accesorios': ['accessori', 'Accessori'], 'electronica-y-belleza': ['tech-e-bellezza', 'Tech e bellezza'], 'otros': ['altro', 'Altro'] },
+  t: {
+    logoB: 'Italia', siteName: 'Hacoo Links Italia',
+    nav: ['Novità', 'I più visti', 'Categorie', 'Marchi', 'Codice'], channel: 'Canale',
+    searchPh: 'Cerca: samba, felpa, north face…', heroPh: 'Cerca samba, piumino, borsa…', searchBtn: 'Cerca', search: 'Cerca',
+    live: (n) => `<b>${n}</b> link · ultimo`, heroTitle: 'I link Hacoo per il tuo prossimo', rot: ['Samba', 'felpa', 'North Face', 'giacca', 'cappellino', 'borsa'],
+    lead: (m) => `Quello che pubblichiamo ogni giorno su Telegram, con foto e ben ordinato. Basta cercare alla cieca nell'app.`,
+    leadNoCh: 'I migliori link Hacoo, con foto e ordinati per capo e marchio. Novità ogni giorno.',
+    pop: ['Samba', 'The North Face', 'Ralph Lauren', 'Corteiz', 'Stone Island', 'Felpa'],
+    views: 'visualizzazioni', inChannel: 'nella community', copy: 'Copia', copied: 'Copiato!', copyShort: 'copia', codeLabel: `Codice -${P}% sul 1° ordine`,
+    latestH: 'Appena <em>pubblicato</em>', seeAll: 'Vedi tutto', prev: 'Precedente', next: 'Successivo',
+    stLinks: 'link con foto', stBrands: 'marchi', stMembers: 'membri su Telegram', stDay: 'nuovi link al giorno',
+    hotH: 'I più <em>visti</em>', hotAll: 'Classifica completa', catsH: 'Per <em>capo</em>', all: 'Tutte', linksN: (n) => `${n} link`, brandsH: 'Marchi',
+    botKick: 'Bot di Telegram', botH: 'Non lo trovi? Manda una <em>foto</em>.', botP: "Scrivi il capo o manda uno screenshot di Instagram o TikTok: il bot ti restituisce gli articoli più simili del canale, con il loro link. Gratis e senza limiti.", openBot: 'Apri il bot',
+    chat1: 'Ecco gli articoli più simili 👇', faqH: 'Domande <em>frequenti</em>', guidesH: 'Guide',
+    seeOn: 'Vedi su Hacoo', seeOnAria: (t) => `Vedi ${t} su Hacoo (link affiliato)`, save: 'Salva', saved: 'Salvato',
+    footAbout: 'I link Hacoo che pubblichiamo ogni giorno, ordinati per categoria e marchio. Ultimo aggiornamento:',
+    footDisc: "Alcuni link sono affiliati: se acquisti, riceviamo una piccola commissione senza costi per te. Non vendiamo prodotti e non ne garantiamo l'autenticità. Non siamo affiliati a nessuno dei marchi citati.",
+    explore: 'Esplora', help: 'Aiuto', legalH: 'Legale', favs: 'Preferiti', botSearch: 'Bot di ricerca', codeLink: 'Codice sconto', home: 'Home', bot: 'Bot',
+    skip: 'Vai al contenuto', lang: 'Lingua', crumbs: 'Percorso', pages: 'Pagine', page: 'pagina',
+    newT: 'Novità: gli ultimi link Hacoo', newD: 'Gli ultimi prodotti Hacoo pubblicati, dal più recente al più vecchio.', newH: 'Novità', newI: 'Tutto quello che pubblichiamo, dal più recente al più vecchio.',
+    hotT: 'I prodotti Hacoo più visti questa settimana', hotD: 'I link Hacoo con più visualizzazioni questa settimana.', hotH1: 'I più visti questa settimana', hotI: 'I post del canale con più visualizzazioni negli ultimi 7 giorni.',
+    catsT: 'Link Hacoo per categoria', catsD: 'Sneakers, felpe, giacche, borse e altro: tutti i link Hacoo per tipo di capo.', catsH1: 'Categorie', catsI: 'Scegli il tipo di capo che cerchi.',
+    catT: (c, n) => `${c} su Hacoo: ${n} link con foto`, catD: (c, n) => `${n} link di ${c.toLowerCase()} su Hacoo con foto e link diretto, aggiornati ogni giorno.`, catH1: (c) => `${c} su Hacoo`, catI: (c, n) => `${n} link, dal più recente al più vecchio.`,
+    brandsT: 'Marchi su Hacoo: link per marchio', brandsD: 'Tutti i marchi di abbigliamento e sneakers che pubblichiamo.', brandsH1: 'Marchi', brandsI: (n) => `${n} marchi sportivi, streetwear e moda. I marchi di lusso non hanno una pagina propria, ma li trovi nella <a href="{search}">ricerca</a>.`,
+    brandT: (b, n) => `${b} su Hacoo: ${n} link con foto`, brandD: (b) => `Link ${b} su Hacoo con foto e link diretto.`, brandH1: (b) => `${b} su Hacoo`, brandI: (b, n) => `${n} prodotti in stile ${b}. Sono venduti da venditori Hacoo, non dal negozio ufficiale del marchio.`,
+    published: 'Pubblicato il', viewsCh: 'visualizzazioni su Telegram', aff: 'Link affiliato: se acquisti, riceviamo una piccola commissione e per te costa uguale.', similar: 'Cerca articoli simili', seePost: 'Vedi il post',
+    warn: "Prodotto di un venditore Hacoo. Non garantiamo che sia un originale del marchio; controlla la guida alle taglie e le recensioni prima di acquistare.", related: 'Potrebbe piacerti anche', more: (c) => `Altri ${c.toLowerCase()}`,
+    pT: (t) => `${t} su Hacoo: link diretto con foto`, pD: (t, d) => `${t} su Hacoo: foto, link diretto e codice ${C} per -${P}% sul tuo primo ordine. Pubblicato il ${d}.`,
+    searchT: 'Cerca link Hacoo', searchD: 'Cerca tra tutti i link Hacoo per capo, marchio o modello.', searchPh2: 'Samba, felpa stussy, piumino…', everything: 'Tutto',
+    notFoundH: 'Non è ancora sul sito…', notFoundP: 'Chiedi al bot: cerca anche per foto e ti mostra gli articoli più simili.', searchBot: 'Cerca con il bot',
+    favsT: 'I tuoi preferiti', favsP: 'Restano in questo browser. Tocca il cuore su un prodotto per salvarlo.', favsEmpty: 'Non hai ancora salvato nulla', seeNew: 'Vedi le novità',
+    botT: 'Bot Hacoo su Telegram: cerca per foto', botD: 'Trova qualsiasi articolo Hacoo scrivendo il nome o inviando una foto al nostro bot di Telegram. Gratis.', botH1: 'Il bot che cerca per te (anche per foto)',
+    botBody: "<p>Trovare un articolo scorrendo migliaia di prodotti è impossibile. Per questo abbiamo creato un bot di Telegram:</p><ol><li>Apri il bot e tocca <strong>Avvia</strong>.</li><li>Manda lo screenshot di un capo visto su Instagram o TikTok (o scrivi il nome).</li><li>Ti restituisce i prodotti più simili, con foto e link.</li></ol><p>È gratis e senza limiti.</p>",
+    guidesT: 'Guide per acquistare su Hacoo', guidesD: 'Come acquistare su Hacoo, tempi di consegna, dogana e affidabilità.',
+    e404T: 'Pagina non trovata', e404H: 'Questo link non è più qui', e404P: 'Il prodotto potrebbe essere stato rimosso. Prova a cercarlo:', what: 'Cosa cerchi?',
+    homeT: (n) => 'Hacoo Links Italia: i migliori link Hacoo con foto', homeD: (n) => `${n} link Hacoo con foto, ordinati per capo e marchio e aggiornati ogni giorno. Codice ${C}: -${P}% sul 1° ordine.`,
+    rel: { now: 'adesso', min: (n) => `${n} min fa`, h: (n) => `${n} h fa`, yday: 'ieri', days: (n) => `${n} giorni fa` },
+    toast: 'Novità', results: (n, q) => `${n} risultati${q ? ` per «${q}»` : ''}`, searching: 'Ricerca…', typeIt: 'Scrivi cosa cerchi.', moreBtn: 'Mostra altri',
+    chatFile: 'screenshot_tiktok.jpg', down: 'Scorri',
+  },
+  about: {
+    nav: 'Chi siamo', title: 'Chi siamo', desc: 'Chi siamo: i migliori link Hacoo con foto, ordinati e aggiornati ogni giorno.',
+    h1: 'Troviamo il meglio di Hacoo così non devi cercarlo tu', lead: 'Siamo il team dietro i canali Telegram Hacoo Links. Ogni giorno passiamo in rassegna centinaia di prodotti e teniamo solo quelli che valgono la pena.',
+    doH: 'Cosa facciamo', do: [['Cerchiamo', "Controlliamo l'app, i negozi e i canali ogni giorno per trovare i capi più richiesti."], ['Ordiniamo', 'Ogni prodotto ha foto, categoria e marchio: lo trovi in pochi secondi.'], ['Pubblichiamo', "Da 20 a 30 nuovi link al giorno, con il link diretto all'app."], ['Risparmi', `Con il codice ${C} hai -${P}% sul primo ordine.`]],
+    notH: 'Cosa non facciamo', not: ["Non vendiamo nulla: acquisto, pagamento e consegna avvengono nell'app Hacoo.", 'Non siamo il sito ufficiale di Hacoo né di nessun marchio.', 'Non facciamo pagare per comparire: scegliamo noi cosa pubblicare.'],
+    ctaH: 'Unisciti alla community', ctaP: 'I link escono prima su Telegram. Entra per non perderne nessuno.',
+  },
+  contact: {
+    nav: 'Contatti', title: 'Contatti', desc: 'Scrivici su Telegram per un link rotto, un prodotto da cercare o qualsiasi altra domanda.',
+    h1: 'Parliamone?', lead: 'Un link che non funziona, un prodotto da cercare o altro? Scrivici su Telegram e ti rispondiamo appena possibile.',
+    btn: 'Scrivi su Telegram', reasons: [['Link rotto', 'Dicci quale prodotto e lo sostituiamo.'], ['Cerca un prodotto', 'Manda una foto e lo cerchiamo per te.'], ['Collaborazioni', 'Marchi, creator e proposte.']],
+    beforeH: 'Prima di scrivere', before: [['Ordini, pagamenti e consegne', "Se ne occupa Hacoo: contattali dalla sezione aiuto dell'app."], ['Il codice sconto', 'Guarda come si usa nella nostra guida.'], ['Non trovi un prodotto', 'Prova prima il bot: cerca anche per foto.']],
+  },
+  faq: [
+    ['Questo sito vende prodotti?', "No. Raccogliamo link a prodotti dell'app Hacoo. Acquisto, pagamento e consegna sono gestiti da Hacoo."],
+    ['Ci sono novità ogni giorno?', 'Sì, il sito si aggiorna da solo più volte al giorno con 20-30 nuovi prodotti.'],
+    [`Come funziona il codice ${C}?`, `Inseriscilo al pagamento del tuo primo ordine su Hacoo per ottenere -${P}%.`],
+    ['Non trovo quello che cerco', 'Manda una foto al nostro bot di Telegram: ti mostra gli articoli più simili.'],
+  ],
+  code: { title: `Codice sconto Hacoo: ${C} (-${P}% sul 1° ordine)`, desc: `Usa il codice ${C} su Hacoo e ottieni -${P}% sul tuo primo ordine.`, body: `<h2>Come usarlo</h2><ol><li>Aggiungi gli articoli al carrello Hacoo.</li><li>Al pagamento, cerca il campo «coupon» o «codice promozionale».</li><li>Inserisci <strong>${C}</strong> e controlla che lo sconto compaia prima di pagare.</li></ol><h2>Non funziona?</h2><ul><li>Vale per il <strong>primo ordine</strong> di un account nuovo.</li><li>Scrivilo in maiuscolo e senza spazi.</li><li>Alcune offerte flash non si combinano con i coupon.</li></ul><p>Le condizioni le decide Hacoo e possono cambiare.</p>` },
+  guides: [
+    { key: 'buy', slug: 'come-acquistare-su-hacoo', title: "Come acquistare su Hacoo dall'Italia, passo dopo passo", short: 'Come acquistare su Hacoo', desc: "Come usare un link Hacoo, applicare il codice sconto e seguire l'ordine dall'Italia.", body: `<p>Hacoo è un'app di shopping in cui i venditori, soprattutto cinesi, propongono abbigliamento, sneakers e accessori a prezzi bassi. Noi non vendiamo nulla: cerchiamo i prodotti e condividiamo il link diretto.</p><h2>1. Apri il link</h2><p>Tocca <strong>Vedi su Hacoo</strong>. Se hai l'app si apre direttamente sul prodotto; altrimenti ti porta allo store o al sito di Hacoo.</p><h2>2. Crea il tuo account</h2><p>Con email, Google o Apple. Controlla che il paese di consegna sia l'Italia.</p><h2>3. Scegli taglia e colore</h2><p>Guarda la tabella delle taglie del venditore: le taglie asiatiche spesso vestono piccole.</p><h2>4. Applica il codice ${C}</h2><p>Nel campo coupon al pagamento: -${P}% sul primo ordine.</p><h2>5. Paga e segui l'ordine</h2><p>Il tracciamento è nell'app. Calcola da una a diverse settimane.</p>` },
+    { key: 'ship', slug: 'spedizioni-hacoo-italia', title: 'Spedizioni Hacoo in Italia: tempi, dogana e tracciamento', short: 'Spedizioni in Italia', desc: "Quanto tempo ci mette un ordine Hacoo ad arrivare in Italia, cosa succede in dogana e come seguirlo.", body: `<h2>Quanto ci mette?</h2><p>Dipende dal venditore e dal tipo di spedizione. Indicativamente tra 7 e 20 giorni; di più durante il Black Friday e le feste.</p><h2>Devo pagare la dogana?</h2><p>Da luglio 2021 gli acquisti da paesi extra UE sono soggetti a IVA a prescindere dall'importo. Sui piccoli ordini viene di solito applicata già al pagamento nell'app. Se ti chiedono un pagamento alla consegna, verifica che la richiesta sia autentica.</p><h2>Tracciamento</h2><p>Lo trovi nell'ordine, dentro l'app. Nei primi giorni è normale che non si muova.</p>` },
+    { key: 'trust', slug: 'hacoo-e-affidabile', title: "Hacoo è affidabile? Cosa sapere prima di acquistare", short: 'Hacoo è affidabile?', desc: 'Opinione onesta su Hacoo: qualità, taglie, consegne e resi.', body: `<p>La maggior parte degli ordini arriva, ma conviene sapere alcune cose.</p><h2>Qualità</h2><p>Varia in base al venditore. Guarda le foto degli acquirenti e le recensioni.</p><h2>Prodotti di marca</h2><p>Hacoo è un marketplace di venditori indipendenti. Molti prodotti sono <strong>ispirati</strong> a capi noti e non sono originali. Non garantiamo l'autenticità: se vuoi un originale, compralo nel negozio ufficiale.</p><h2>Taglie</h2><p>Tendono a vestire più piccole di quelle europee.</p><h2>Resi</h2><p>Si gestiscono nell'app. Conserva le foto del pacco quando lo ricevi.</p>` },
+  ],
+  legal: {
+    legal: { title: 'Note legali', body: `<ul><li><strong>Titolare:</strong> ${O.name}, lavoratore autonomo (Spagna)</li><li><strong>NIF:</strong> ${O.nif}</li><li><strong>Indirizzo:</strong> ${O.city}</li><li><strong>Contatto:</strong> ${O.email}</li><li><strong>Hosting:</strong> Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</li></ul><h2>Oggetto</h2><p>Questo sito raccoglie link a prodotti dell'app Hacoo. Non vendiamo prodotti, non gestiamo ordini né pagamenti e non abbiamo alcun legame societario con Hacoo.</p><h2>Marchi</h2><p>I nomi dei marchi servono solo a descrivere i prodotti e appartengono ai rispettivi titolari. Non affermiamo che i prodotti siano originali o autorizzati. Se sei titolare di un marchio e vuoi la rimozione di un contenuto, scrivi a ${O.email}.</p>` },
+    aff: { title: 'Link affiliati e chi siamo', body: `<p>Siamo il team dietro i canali Telegram Hacoo Links España e Hacoo Links Europe.</p><h2>Come guadagniamo</h2><p>I pulsanti «Vedi su Hacoo» sono <strong>link affiliati</strong>: se acquisti, Hacoo ci paga una piccola commissione. Il prezzo per te resta lo stesso.</p><h2>Cosa non facciamo</h2><p>Non vendiamo prodotti, non facciamo pagare per comparire e non garantiamo l'autenticità di ciò che vendono i venditori Hacoo.</p>` },
+    privacy: { title: 'Informativa sulla privacy', body: `<p><strong>Titolare:</strong> ${SITE.name} · contatto tramite <a href="${SITE.contactUrl}" rel="noopener">il nostro canale Telegram</a></p><h2>Cosa facciamo</h2><p>Questo sito condivide solo link a prodotti Hacoo. Non vendiamo né acquistiamo prodotti, non gestiamo ordini, pagamenti o consegne e non abbiamo accesso ai tuoi acquisti.</p><h2>Problemi con un ordine</h2><p>Qualsiasi problema con un acquisto (ritardi, resi, rimborsi, prodotto difettoso…) si risolve direttamente con Hacoo dal tuo account nell'app.</p><h2>Dati personali</h2><p>Questo sito non ha moduli né account e non raccoglie dati personali. I preferiti restano solo nel tuo browser.</p><h2>Statistiche</h2><p>Usiamo Cloudflare Web Analytics, che misura le visite in forma aggregata, senza cookie e senza identificare nessuno.</p><h2>Ti serve aiuto?</h2><p>Scrivici sul <a href="${SITE.contactUrl}" rel="noopener">nostro canale Telegram</a>. Puoi anche rivolgerti al Garante per la protezione dei dati personali (garanteprivacy.it).</p>` },
+    cookies: { title: 'Cookie', body: "<p>Questo sito <strong>non usa cookie</strong> pubblicitari o di tracciamento, per questo non c'è nessun banner. Usiamo solo la memoria locale del browser per ricordare i tuoi preferiti.</p><p>Quando tocchi «Vedi su Hacoo» esci dal sito; Hacoo usa i propri cookie.</p>" },
+  },
+};
