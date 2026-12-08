@@ -1,4 +1,4 @@
-const EU_CHANNEL = 'https://t.me/liens_hacoo_france'; // canal "Hacoo Links Europe"; cambiar al nuevo @ cuando se renombre
+const EU_CHANNEL = 'https://t.me/linkshacooeu'; // canal "Hacoo Links Europe"
 // Ajustes de la web. Lo único que hay que tocar a mano.
 export const SITE = {
   name: 'Hacoo Links España',
