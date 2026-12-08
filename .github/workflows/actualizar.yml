@@ -2,7 +2,9 @@ name: Actualizar web
 
 on:
   schedule:
-    - cron: '7 * * * *'   # cada hora (minuto 7)
+    # 17:00 y 23:00 hora de Madrid (todo el año). Se lanza en las 4 horas UTC posibles
+    # (invierno/verano) y el job "gate" deja pasar solo las que son 17h o 23h en Madrid.
+    - cron: '0 15,16,21,22 * * *'
   workflow_dispatch:
     inputs:
       full:
@@ -13,8 +15,6 @@ on:
         description: 'Publicar aunque no haya posts nuevos'
         type: boolean
         default: false
-  push:
-    branches: [main]
 
 permissions:
   contents: write
@@ -24,7 +24,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        run: |
+          h=$(TZ=Europe/Madrid date +%H)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$h" = "17" ] || [ "$h" = "23" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
   build:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
