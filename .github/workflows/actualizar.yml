@@ -48,12 +48,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Fotos guardadas
-        uses: actions/cache@v4
-        with:
-          path: data/img
-          key: img-${{ github.run_id }}
-          restore-keys: img-
       - name: Leer el canal
         id: scrape
         run: |
@@ -62,12 +56,11 @@ jobs:
         run: |
           git config user.name "web-bot"
           git config user.email "web-bot@users.noreply.github.com"
-          git add data/posts.json
+          git add data/posts.json data/img
           git add data/translations.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Datos del canal"
-            git pull --rebase -X theirs origin main
-            git push
+            for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
           fi
       - name: Generar web
         if: steps.scrape.outputs.added != '0' || github.event_name != 'schedule' || inputs.force
@@ -82,8 +75,7 @@ jobs:
           git add data/translations.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Traducciones"
-            git pull --rebase -X theirs origin main
-            git push
+            for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
           fi
       - name: Crear proyecto en Cloudflare (solo la primera vez)
         if: steps.scrape.outputs.added != '0' || github.event_name != 'schedule' || inputs.force

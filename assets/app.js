@@ -166,8 +166,9 @@
   // índice para buscador y guardados
   let IDX = null;
   const loadIdx = async () => IDX || (IDX = await fetch(ROOT + (L.lp || '') + 'search.json').then((r) => r.json()));
+  const ph = (p) => `<span class="ph" data-c="${esc(p.c)}">${ICONS[p.c] || ICONS.otros}<b>${esc(p.b || CATS[p.c] || '')}</b></span>`;
   const card = (p) => `<article class="card rv">
-<a class="cm" href="${href(p.u)}">${p.m ? `<img src="${esc(p.m.startsWith('/') ? ROOT + p.m.slice(1) : p.m)}" alt="${esc(p.t)}" loading="lazy">` : `<span class="ph" data-c="${esc(p.c)}">${ICONS[p.c] || ICONS.otros}<b>${esc(p.b || CATS[p.c] || '')}</b></span>`}</a>
+<a class="cm" href="${href(p.u)}">${p.m ? `<img src="${esc(p.m.startsWith('/') ? ROOT + p.m.slice(1) : p.m)}" alt="${esc(p.t)}" loading="lazy" onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))"><template>${ph(p)}</template>` : ph(p)}</a>
 <button class="fav" data-id="${p.i}" aria-label="Guardar ${esc(p.t)}">${HEART}</button>
 <div class="cb"><p class="ck">${esc(p.b || CATS[p.c] || '')}</p><h3><a href="${href(p.u)}">${esc(p.t)}</a></h3>
 <p class="cs"><time datetime="${esc(p.d)}">${esc(rel(p.d))}</time>${p.v ? `<span>${EYE}${fmtN(p.v)}</span>` : ''}</p>
