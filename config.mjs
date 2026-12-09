@@ -24,6 +24,9 @@ export const SITE = {
   perPage: 36,
   // Desde qué fecha se cargan los posts del canal (AAAA-MM-DD). null = todo el historial
   since: '2026-06-01',
+  // Cloudflare Pages gratis admite 20.000 archivos por web. Cada producto ocupa 1 página por idioma + 1 foto,
+  // así que solo se publican los N más recientes. Con 5 idiomas, 2.800 deja margen (~18.500 archivos).
+  maxProducts: 2800,
   // Duplicados: mismo título y (misma foto o mismo enlace) → solo se publica el más reciente
   dedupe: true,
   dedupeMaxDiff: 14, // diferencia máxima de forma entre fotos (0 = idénticas, 256 = nada que ver)

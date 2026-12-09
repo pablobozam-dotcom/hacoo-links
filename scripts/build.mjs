@@ -54,7 +54,7 @@ if (dd.dropped.length) console.log(`Duplicados quitados: ${dd.dropped.length} (d
 const posts = dd.kept
   .map((p) => ({ ...p, ...classify(p.text), img: localImgs.has(String(p.id)) ? `/img/${p.id}.webp` : (p.imgs?.[0] || null) }))
   .sort((a, b) => b.id - a.id)
-  .slice(0, Number(process.env.LIMIT) || Infinity);
+  .slice(0, Number(process.env.LIMIT) || SITE.maxProducts || Infinity);
 
 // títulos y slugs por idioma
 for (const p of posts) { p.t = {}; p.slug = {}; }
@@ -436,6 +436,8 @@ try {
   const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff2a45"/><stop offset=".5" stop-color="#ff6a2a"/><stop offset="1" stop-color="#ffd000"/></linearGradient></defs><rect width="1200" height="630" fill="#0a0a0a"/><circle cx="1050" cy="80" r="420" fill="#ff2a45" opacity=".55"/><circle cx="1150" cy="560" r="260" fill="#ffd000" opacity=".35"/><text x="80" y="250" font-family="Arial Black,Arial" font-weight="900" font-size="96" fill="#fff">Hacoo Links</text><text x="80" y="350" font-family="Arial Black,Arial" font-weight="900" font-size="64" fill="url(#g)">${LANGS.map((x) => x.toUpperCase()).join(' · ')}</text><rect x="80" y="430" width="560" height="96" rx="18" fill="#ffd000"/><text x="110" y="494" font-family="Arial Black,Arial" font-weight="900" font-size="44" fill="#000">${SITE.code} −${SITE.codePct}%</text></svg>`;
   await sharp(Buffer.from(og)).png().toFile(path.join(DIST, 'og.png'));
 } catch (e) { console.warn('iconos:', e.message); }
-try { await fs.cp(imgDir, path.join(DIST, 'img'), { recursive: true }); } catch {}
+// solo las fotos de los productos publicados (cuentan para el límite de 20.000 archivos)
+await fs.mkdir(path.join(DIST, 'img'), { recursive: true });
+for (const p of allPosts) if (p.img && p.img.startsWith('/img/')) await fs.copyFile(path.join(imgDir, `${p.id}.webp`), path.join(DIST, 'img', `${p.id}.webp`)).catch(() => {});
 
 console.log(`Web generada: ${LANGS.join(', ')} · ${posts.length} productos · ${catsShown.length} categorías · ${brandsShown.length} marcas · ${fileCount} archivos${PREVIEW ? ' (vista previa)' : ''}`);
