@@ -2,9 +2,13 @@ name: Actualizar web
 
 on:
   schedule:
-    # 17:00 y 23:00 hora de Madrid (todo el año). Se lanza en las 4 horas UTC posibles
-    # (invierno/verano) y el job "gate" deja pasar solo las que son 17h o 23h en Madrid.
-    - cron: '0 15,16,21,22 * * *'
+    # Cada 2 horas, todos los días. GitHub retrasa a veces los programados hasta 2-3 h,
+    # por eso ya no se exige una hora exacta: cada ejecución mira el canal y solo publica si hay posts nuevos.
+    - cron: '7 */2 * * *'
+  push:
+    # Cambios en el código o el diseño de la web se publican solos al subirlos
+    branches: [main]
+    paths: ['scripts/**', 'assets/**', 'config.mjs', '.github/workflows/**']
   workflow_dispatch:
     inputs:
       full:
@@ -24,22 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  gate:
-    runs-on: ubuntu-latest
-    outputs:
-      go: ${{ steps.g.outputs.go }}
-    steps:
-      - id: g
-        run: |
-          h=$(TZ=Europe/Madrid date +%H)
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$h" = "17" ] || [ "$h" = "23" ]; then
-            echo "go=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          fi
   build:
-    needs: gate
-    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
