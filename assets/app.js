@@ -82,6 +82,7 @@
   // palabras que rotan en el titular
   const rot = document.querySelector('.rot');
   if (rot && !RM) {
+    try { JSON.parse(rot.dataset.w || '[]').forEach((w) => { const sp = document.createElement('span'); sp.textContent = w; sp.setAttribute('aria-hidden', 'true'); rot.append(sp); }); } catch {}
     const ws = [...rot.children]; let k = 0; ws[0].classList.add('on'); rot.classList.add('ready');
     setInterval(() => { const a = ws[k]; k = (k + 1) % ws.length; const b = ws[k]; a.classList.remove('on'); a.classList.add('out'); b.classList.remove('out'); b.classList.add('on'); setTimeout(() => a.classList.remove('out'), 700); }, 2200);
   }
@@ -93,7 +94,7 @@
     const step = (t) => { const p = dur ? Math.min(1, (t - t0) / dur) : 1; const v = Math.round(end * (1 - Math.pow(1 - p, 4))); el.textContent = v.toLocaleString(LOC, { useGrouping: 'always' }) + (p === 1 ? suf : ''); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }), { threshold: 0.4 });
-  document.querySelectorAll('.stats [data-count]').forEach((el) => countIO.observe(el));
+  document.querySelectorAll('.stats [data-count]').forEach((el) => { if (!RM) el.textContent = '0'; countIO.observe(el); });
 
   // escenario 3D del hero sigue al ratón
   const hero = document.querySelector('.hero'); const stg = document.querySelector('.stg');
@@ -165,7 +166,11 @@
 
   // índice para buscador y guardados
   let IDX = null;
-  const loadIdx = async () => IDX || (IDX = await fetch(ROOT + (L.lp || '') + 'search.json').then((r) => r.json()));
+  // el índice viene comprimido: se reconstruyen url, foto, fecha, enlace y palabras clave
+  const loadIdx = async () => IDX || (IDX = (await fetch(ROOT + (L.lp || '') + 'search.json').then((r) => r.json())).map((p) => ({
+    ...p, u: '/' + (L.lp || '') + 'p/' + p.i + '-' + p.s + '/', m: p.m === 1 ? '/img/' + p.i + '.webp' : (p.m || ''), b: p.b || '',
+    d: new Date(p.d * 1000).toISOString(), l: p.l[0] === '~' ? 'https://c.onlyaff.app/' + p.l.slice(1) : p.l, k: norm(p.t) + ' ' + (p.k || ''),
+  })));
   const ph = (p) => `<span class="ph" data-c="${esc(p.c)}">${ICONS[p.c] || ICONS.otros}<b>${esc(p.b || CATS[p.c] || '')}</b></span>`;
   const card = (p) => `<article class="card rv">
 <a class="cm" href="${href(p.u)}">${p.m ? `<img src="${esc(p.m.startsWith('/') ? ROOT + p.m.slice(1) : p.m)}" alt="${esc(p.t)}" loading="lazy" onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))"><template>${ph(p)}</template>` : ph(p)}</a>

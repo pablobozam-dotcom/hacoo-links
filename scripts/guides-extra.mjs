@@ -10,6 +10,22 @@ const DATE = '2026-12-07';
 export const EXTRA = {
   es: [
     {
+      key: 'duty', slug: 'arancel-3-euros-hacoo', date: '2026-12-10', auto: null,
+      title: 'Arancel de 3 € en Hacoo: qué cambia desde julio de 2026',
+      short: 'Arancel de 3 €',
+      desc: 'Desde el 1 de julio de 2026 los paquetes de hasta 150 € que llegan de fuera de la UE pagan 3 € de aduana por artículo. Qué significa para tus pedidos de Hacoo.',
+      body: `<p>Desde el <strong>1 de julio de 2026</strong> la Unión Europea cobra un derecho de aduana fijo de <strong>3 €</strong> a las compras online de hasta 150 € que se envían desde fuera de la UE, como China. Antes, esos paquetes pequeños no pagaban aduana (solo IVA). Esto afecta también a los pedidos de Hacoo que salen de fuera de la UE.</p>
+<h2>¿3 € por paquete o por producto?</h2>
+<p>Se cobra por <strong>artículo declarado</strong>, es decir, por cada tipo de producto distinto del envío. Varias unidades del mismo tipo cuentan como uno: según los ejemplos oficiales, cinco camisetas pagan 3 €, pero una camiseta y un reloj pagan 6 €.</p>
+<h2>¿Y el IVA?</h2>
+<p>Sigue igual: desde julio de 2021 todo lo que llega de fuera de la UE paga IVA, sea cual sea el importe. El arancel de 3 € es aparte. Normalmente ambos se cobran al pagar en la app, así que fíjate en el <strong>precio final</strong> antes de confirmar.</p>
+<h2>Cómo pagar menos</h2>
+<ul><li>Si compras varias cosas del mismo tipo, juntarlas en un pedido sale mejor que hacer pedidos sueltos.</li><li>Mezclar muchos tipos de producto distintos en un paquete suma 3 € por cada tipo.</li><li>Usa el código <strong>${C}</strong> (${P}% en tu primer pedido): <a href="[[code]]">cómo aplicarlo</a>.</li></ul>
+<h2>Si te piden pagar en la entrega</h2>
+<p>Comprueba que el aviso viene de verdad de la empresa de transporte antes de pagar: hay muchos SMS falsos que se hacen pasar por Correos o la aduana. Más sobre plazos y seguimiento en <a href="[[g:ship]]">envíos de Hacoo a España</a>.</p>
+<p><small>Fuentes: Agencia Tributaria y Comisión Europea (Reglamento (UE) 2026/382). Es un derecho temporal: la UE prevé sustituirlo más adelante por un sistema definitivo.</small></p>`,
+    },
+    {
       key: 'what', slug: 'que-es-hacoo', date: DATE, auto: null,
       title: '¿Qué es Hacoo y cómo funciona? Guía para empezar',
       short: 'Qué es Hacoo',
@@ -100,6 +116,21 @@ export const EXTRA = {
     },
   ],
   fr: [
+    {
+      key: 'duty', slug: 'droit-de-douane-3-euros-hacoo', date: '2026-12-10', auto: null,
+      title: 'Droit de douane de 3 € sur Hacoo : ce qui change depuis juillet 2026',
+      short: 'Douane de 3 €',
+      desc: 'Depuis le 1er juillet 2026, les colis de 150 € maximum venant de hors UE paient 3 € de douane par article. Ce que ça change pour tes commandes Hacoo.',
+      body: `<p>Depuis le <strong>1er juillet 2026</strong>, l’Union européenne applique un droit de douane fixe de <strong>3 €</strong> aux achats en ligne de 150 € maximum expédiés depuis l’extérieur de l’UE, comme la Chine. Avant, ces petits colis ne payaient pas de douane (seulement la TVA).</p>
+<h2>3 € par colis ou par produit ?</h2>
+<p>Le droit s’applique par <strong>article déclaré</strong>, c’est-à-dire par type de produit dans le colis. Plusieurs unités du même type comptent pour un : cinq t-shirts paient 3 €, un t-shirt et une montre paient 6 €.</p>
+<h2>Et la TVA ?</h2>
+<p>Rien ne change : depuis juillet 2021, tout achat hors UE paie la TVA. Les 3 € s’ajoutent. En général, tout est payé dans l’appli : vérifie le <strong>prix final</strong> avant de valider.</p>
+<h2>Payer moins</h2>
+<ul><li>Regrouper plusieurs produits du même type dans une seule commande revient moins cher.</li><li>Chaque type de produit différent ajoute 3 €.</li><li>Utilise le code <strong>${C}</strong> (${P} % sur ta première commande) : <a href="[[code]]">comment l’appliquer</a>.</li></ul>
+<p>Plus d’infos sur les délais dans <a href="[[g:ship]]">la livraison Hacoo</a>.</p>
+<p><small>Sources : Commission européenne, règlement (UE) 2026/382. Il s’agit d’un droit temporaire.</small></p>`,
+    },
     {
       key: 'what', slug: 'quest-ce-que-hacoo', date: DATE, auto: null,
       title: 'Qu’est-ce que Hacoo et comment ça marche ? Guide pour débuter',

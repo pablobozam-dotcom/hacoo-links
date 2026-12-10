@@ -32,7 +32,7 @@ const routes = (l) => {
   const L = LOCALES[l]; const p = pre(l); const r = L.r;
   return {
     home: `${p}/`, new: `${p}/${r.new}/`, hot: `${p}/${r.hot}/`, cats: `${p}/${r.cats}/`, cat: (k) => `${p}/${r.cat}/${L.cats[k][0]}/`,
-    brands: `${p}/${r.brands}/`, brand: (b) => `${p}/${r.brand}/${slugify(b)}/`, p: (x) => `${p}/p/${x.id}-${x.slug[l]}/`,
+    brands: `${p}/${r.brands}/`, brand: (b) => `${p}/${r.brand}/${slugify(b)}/`, combo: (b, k) => `${p}/${r.brand}/${slugify(b)}/${L.cats[k][0]}/`, p: (x) => `${p}/p/${x.id}-${x.slug[l]}/`,
     search: `${p}/${r.search}/`, favs: `${p}/${r.favs}/`, bot: `${p}/${r.bot}/`, code: `${p}/${r.code}/`, guides: `${p}/${r.guides}/`,
     about: `${p}/${r.about}/`, contact: `${p}/${r.contact}/`,
     guide: (key) => { const g = L.guides.find((x) => x.key === key); return g ? `${p}/${r.guides}/${g.slug}/` : null; }, legal: (k) => `${p}/${r[k]}/`,
@@ -51,10 +51,18 @@ try { localImgs = new Set((await fs.readdir(imgDir)).map((f) => f.replace('.webp
 const fresh = Object.values(raw).filter((p) => p.link && (!SITE.since || (p.date || '').slice(0, 10) >= SITE.since));
 const dd = SITE.dedupe ? dedupe(fresh, SITE.dedupeMaxDiff) : { kept: fresh, dropped: [] };
 if (dd.dropped.length) console.log(`Duplicados quitados: ${dd.dropped.length} (de ${fresh.length} posts)`);
-const posts = dd.kept
+const deadN = dd.kept.filter((p) => p.dead).length;
+if (deadN) console.log(`Enlaces caducados ocultos: ${deadN}`);
+const sorted = dd.kept
+  .filter((p) => !p.dead)
   .map((p) => ({ ...p, ...classify(p.text), img: localImgs.has(String(p.id)) ? `/img/${p.id}.webp` : (p.imgs?.[0] || null) }))
-  .sort((a, b) => b.id - a.id)
-  .slice(0, Number(process.env.LIMIT) || SITE.maxProducts || Infinity);
+  .sort((a, b) => b.id - a.id);
+const CAP = Number(process.env.LIMIT) || SITE.maxProducts || Infinity;
+const posts = sorted.slice(0, CAP);
+// productos que ya no tienen página (fuera del límite, caducados o duplicados): se redirigen a su marca o prenda
+const retired = [...sorted.slice(CAP), ...dd.kept.filter((p) => p.dead), ...dd.dropped.map((d) => ({ ...raw[d.id], dupOf: d.dupOf }))]
+  .map((p) => ({ id: p.id, dupOf: p.dupOf, ...classify(p.text) }))
+  .sort((a, b) => b.id - a.id);
 
 // títulos y slugs por idioma
 for (const p of posts) { p.t = {}; p.slug = {}; }
@@ -76,6 +84,20 @@ for (const p of posts) { (byCat[p.cat] ||= []).push(p); if (p.brand) (byBrand[p.
 const brandsShown = Object.entries(byBrand).filter(([b]) => brandCount[b] >= 2).sort((a, b) => brandCount[b[0]] - brandCount[a[0]]);
 const brandOk = new Set(brandsShown.map(([b]) => b));
 const catsShown = CAT_KEYS.filter((k) => catCount[k] && k !== 'otros');
+// páginas marca + prenda (p. ej. "Zapatillas Nike") cuando hay suficientes productos
+const COMBO_MIN = SITE.comboMin || 8;
+const COMBOS = new Set();
+for (const [b, list] of brandsShown) {
+  const n = list.reduce((a, p) => ((a[p.cat] = (a[p.cat] || 0) + 1), a), {});
+  for (const [c, k] of Object.entries(n)) if (k >= COMBO_MIN && catsShown.includes(c) && n[c] < list.length) COMBOS.add(`${b}|${c}`);
+}
+const COMBO_T = {
+  es: { t: (c, b, n) => `${c} ${b} en Hacoo: ${n} links con foto`, d: (c, b, n) => `${n} links de ${c.toLowerCase()} ${b} en Hacoo, con foto y enlace directo. Código ${SITE.code}: ${SITE.codePct}% en tu primer pedido.`, h: (c, b) => `${c} ${b} en Hacoo`, i: (c, b, n) => `${n} links de ${c.toLowerCase()} ${b} publicados en el canal, del más nuevo al más antiguo.` },
+  fr: { t: (c, b, n) => `${c} ${b} sur Hacoo : ${n} liens avec photo`, d: (c, b, n) => `${n} liens ${c.toLowerCase()} ${b} sur Hacoo, avec photo et lien direct. Code ${SITE.code} : -${SITE.codePct} % sur ta première commande.`, h: (c, b) => `${c} ${b} sur Hacoo`, i: (c, b, n) => `${n} liens ${c.toLowerCase()} ${b}, du plus récent au plus ancien.` },
+  en: { t: (c, b, n) => `${b} ${c} on Hacoo: ${n} links with photos`, d: (c, b, n) => `${n} ${b} ${c.toLowerCase()} links on Hacoo, with photos and direct links. Code ${SITE.code}: ${SITE.codePct}% off your first order.`, h: (c, b) => `${b} ${c} on Hacoo`, i: (c, b, n) => `${n} ${b} ${c.toLowerCase()} links, newest first.` },
+  de: { t: (c, b, n) => `${b} ${c} auf Hacoo: ${n} Links mit Foto`, d: (c, b, n) => `${n} Links zu ${b} ${c} auf Hacoo, mit Foto und Direktlink. Code ${SITE.code}: ${SITE.codePct} % auf deine erste Bestellung.`, h: (c, b) => `${b} ${c} auf Hacoo`, i: (c, b, n) => `${n} Links zu ${b} ${c}, die neuesten zuerst.` },
+  it: { t: (c, b, n) => `${c} ${b} su Hacoo: ${n} link con foto`, d: (c, b, n) => `${n} link ${c.toLowerCase()} ${b} su Hacoo, con foto e link diretto. Codice ${SITE.code}: ${SITE.codePct}% sul primo ordine.`, h: (c, b) => `${c} ${b} su Hacoo`, i: (c, b, n) => `${n} link ${c.toLowerCase()} ${b}, dal più recente.` },
+};
 const weekAgo = NOW - 7 * 864e5;
 const hotW = posts.filter((p) => new Date(p.date) > weekAgo).sort((a, b) => b.views - a.views).slice(0, 48);
 const hot = hotW.length >= 8 ? hotW : [...posts].sort((a, b) => b.views - a.views).slice(0, 48);
@@ -168,7 +190,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <link rel="alternate" type="application/rss+xml" title="${T.siteName}" href="${pre(l)}/rss.xml">
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js')${/pages\.dev/.test(SITE.url) ? '' : `;if(/\\.pages\\.dev$/.test(location.hostname))location.replace(${JSON.stringify(SITE.url)}+location.pathname+location.search)`}</script>
 </head>
 <body class="${home ? 'home' : ''}">
 <div class="prog" aria-hidden="true"></div>
@@ -207,6 +229,7 @@ ${process.env.CF_BEACON ? `<script defer src="https://static.cloudflareinsights.
 </html>`;
   };
 
+  const itemList = (list, from = 0) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: from + i + 1, url: SITE.url + R.p(p), name: title(p) })) }).replace(/</g, '\\u003c')}</script>`;
   const listPages = async (base, list, meta, altFn) => {
     const per = SITE.perPage;
     const total = Math.max(1, Math.ceil(list.length / per));
@@ -215,7 +238,7 @@ ${process.env.CF_BEACON ? `<script defer src="https://static.cloudflareinsights.
       await out(pathname, layout({
         title: pg === 1 ? `${meta.title} | ${T.siteName}` : `${meta.title} · ${T.page} ${pg}`, desc: meta.desc, pathname,
         alt: altFn ? alts((r, al) => (pg === 1 ? altFn(r, al) : `${altFn(r, al)}${pg}/`)) : null,
-        body: `<section class="band"><div class="wrap">${crumbs(meta.crumbs)}<div class="lh"><h1>${esc(meta.h1)}</h1><p>${meta.intro}</p></div>${meta.extra || ''}${grid(list.slice((pg - 1) * per, pg * per))}${pager(base, pg, total)}</div></section>`,
+        body: `<section class="band"><div class="wrap">${crumbs(meta.crumbs)}<div class="lh"><h1>${esc(meta.h1)}</h1><p>${meta.intro}</p></div>${meta.extra || ''}${grid(list.slice((pg - 1) * per, pg * per))}${pager(base, pg, total)}${itemList(list.slice((pg - 1) * per, pg * per), (pg - 1) * per)}</div></section>`,
       }));
     }
   };
@@ -233,7 +256,7 @@ ${process.env.CF_BEACON ? `<script defer src="https://static.cloudflareinsights.
 <div class="wrap hg">
 <div class="hx">
 <p class="live rv"><i></i>${T.live(num(TOTAL))} <time datetime="${lastDate}" data-rel>${dShort(lastDate)}</time></p>
-<h1 class="rv">${T.heroTitle} <span class="rot">${T.rot.map((w, i) => `<span${i ? ' aria-hidden="true"' : ''}>${esc(w)}</span>`).join('')}</span></h1>
+<h1 class="rv">${T.heroTitle} <span class="rot" data-w="${esc(JSON.stringify(T.rot.slice(1)))}"><span>${esc(T.rot[0])}</span></span></h1>
 <p class="lead rv">${members ? T.lead(members) : T.leadNoCh}</p>
 <form class="bigs rv" action="${R.search}" role="search"><label class="vh" for="q-hero">${T.search}</label>${I.search}<input id="q-hero" name="q" type="search" placeholder="${esc(T.heroPh)}" autocomplete="off"><button class="mag">${T.searchBtn}</button></form>
 <p class="pop rv">${T.pop.map((t) => `<a href="${R.search}?q=${encodeURIComponent(t.toLowerCase())}">${t}</a>`).join('')}</p>
@@ -253,10 +276,10 @@ ${mq(brandsShown.slice(0, 14).map(([b]) => b), 'a')}
 <div class="rail" tabindex="0">${latest.map(card).join('')}</div>
 </div></section>
 <section class="stats"><div class="wrap sg">
-<div class="rv"><b data-count="${TOTAL}">0</b><span>${T.stLinks}</span></div>
-<div class="rv"><b data-count="${Object.values(brandCount).filter((n) => n >= 2).length}">0</b><span>${T.stBrands}</span></div>
-${members ? `<div class="rv"><b data-count="${Math.round(parseInt(members.replace(/\D/g, ''), 10) / 1000)}" data-suffix=" K">0</b><span>${T.stMembers}</span></div>` : `<div class="rv"><b data-count="${catsShown.length}">0</b><span>${T.nav[2].toLowerCase()}</span></div>`}
-<div class="rv"><b data-count="25" data-suffix="+">0</b><span>${T.stDay}</span></div>
+<div class="rv"><b data-count="${TOTAL}">${num(TOTAL)}</b><span>${T.stLinks}</span></div>
+<div class="rv"><b data-count="${Object.values(brandCount).filter((n) => n >= 2).length}">${Object.values(brandCount).filter((n) => n >= 2).length}</b><span>${T.stBrands}</span></div>
+${members ? `<div class="rv"><b data-count="${Math.round(parseInt(members.replace(/\D/g, ''), 10) / 1000)}" data-suffix=" K">${Math.round(parseInt(members.replace(/\D/g, ''), 10) / 1000)} K</b><span>${T.stMembers}</span></div>` : `<div class="rv"><b data-count="${catsShown.length}">${catsShown.length}</b><span>${T.nav[2].toLowerCase()}</span></div>`}
+<div class="rv"><b data-count="25" data-suffix="+">25+</b><span>${T.stDay}</span></div>
 </div></section>
 <section class="band"><div class="wrap">
 <div class="sh rv"><h2>${I.fire}${T.hotH}</h2><a href="${R.hot}">${T.hotAll}</a></div>
@@ -285,7 +308,7 @@ ${hot.slice(0, 2).map((p) => `<p class="m it r"><span class="mini"></span>${esc(
 </div></section>
 <div class="toast" id="toast" aria-live="polite" hidden></div>
 <script type="application/json" id="toastdata">${JSON.stringify(toast).replace(/</g, '\\u003c')}</script>
-<script type="application/ld+json">${JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: T.siteName, url: SITE.url + R.home, inLanguage: L.htmlLang, potentialAction: { '@type': 'SearchAction', target: SITE.url + R.search + '?q={q}', 'query-input': 'required name=q' } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: L.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]).replace(/</g, '\\u003c')}</script>`;
+<script type="application/ld+json">${JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: T.siteName, url: SITE.url + R.home, inLanguage: L.htmlLang, potentialAction: { '@type': 'SearchAction', target: SITE.url + R.search + '?q={q}', 'query-input': 'required name=q' } }, { '@context': 'https://schema.org', '@type': 'Organization', name: T.siteName, url: SITE.url + R.home, logo: SITE.url + '/icon-512.png', sameAs: [SITE.channelUrl, channelUrl, SITE.tiktokUrl, SITE.whatsappUrl].filter((u, i, a) => u && a.indexOf(u) === i) }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: L.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]).replace(/</g, '\\u003c')}</script>`;
     await out(R.home, layout({ title: T.homeT(num(TOTAL)), desc: T.homeD(num(TOTAL)), pathname: R.home, body, home: true, alt: alts((r) => r.home) }));
   }
 
@@ -299,9 +322,16 @@ ${hot.slice(0, 2).map((p) => `<p class="m it r"><span class="mini"></span>${esc(
     await listPages(R.cat(k), list, { title: T.catT(cn, catCount[k]), desc: T.catD(cn, catCount[k]), h1: T.catH1(cn), intro: T.catI(cn, catCount[k]), crumbs: [[T.catsH1, R.cats], [cn]], extra: top.length ? `<div class="chips">${top.map(([b, n]) => `<a href="${R.brand(b)}">${esc(b)} <b>${n}</b></a>`).join('')}</div>` : '' }, (r) => r.cat(k));
   }
   await out(R.brands, layout({ title: `${T.brandsT} | ${T.siteName}`, desc: T.brandsD, pathname: R.brands, alt: alts((r) => r.brands), body: `<section class="band"><div class="wrap">${crumbs([[T.brandsH1]])}<div class="lh"><h1>${T.brandsH1}</h1><p>${T.brandsI(brandsShown.length).replace('{search}', R.search)}</p></div><div class="brands">${[...brandsShown].sort((a, b) => a[0].localeCompare(b[0], L.intl)).map(([b]) => `<a class="rv" href="${R.brand(b)}"><span>${esc(b)}</span><b>${brandCount[b]}</b></a>`).join('')}</div></div></section>` }));
+  const CX = COMBO_T[l] || COMBO_T.es;
   for (const [b, list] of brandsShown) {
     const cats = Object.entries(list.reduce((a, p) => ((a[p.cat] = (a[p.cat] || 0) + 1), a), {})).sort((x, y) => y[1] - x[1]);
-    await listPages(R.brand(b), list, { title: T.brandT(b, brandCount[b]), desc: T.brandD(b), h1: T.brandH1(b), intro: esc(T.brandI(b, brandCount[b])), crumbs: [[T.brandsH1, R.brands], [b]], extra: cats.length > 1 ? `<div class="chips">${cats.map(([c, n]) => `<span>${catName(c)} <b>${n}</b></span>`).join('')}</div>` : '' }, (r) => r.brand(b));
+    const has = (c) => COMBOS.has(`${b}|${c}`);
+    await listPages(R.brand(b), list, { title: T.brandT(b, brandCount[b]), desc: T.brandD(b), h1: T.brandH1(b), intro: esc(T.brandI(b, brandCount[b])), crumbs: [[T.brandsH1, R.brands], [b]], extra: cats.length > 1 ? `<div class="chips">${cats.map(([c, n]) => (has(c) ? `<a href="${R.combo(b, c)}">${catName(c)} <b>${n}</b></a>` : `<span>${catName(c)} <b>${n}</b></span>`)).join('')}</div>` : '' }, (r) => r.brand(b));
+    for (const [c, n] of cats) {
+      if (!has(c)) continue;
+      const cn = catName(c);
+      await listPages(R.combo(b, c), list.filter((p) => p.cat === c), { title: CX.t(cn, b, n), desc: CX.d(cn, b, n), h1: CX.h(cn, b), intro: esc(CX.i(cn, b, n)), crumbs: [[T.brandsH1, R.brands], [b, R.brand(b)], [cn]], extra: `<div class="chips"><a href="${R.brand(b)}">${esc(b)}</a><a href="${R.cat(c)}">${cn}</a></div>` }, (r) => r.combo(b, c));
+    }
   }
 
   // ---------- FICHAS ----------
@@ -348,10 +378,10 @@ ${related.length ? `<div class="sh"><h2>${T.related}</h2><a href="${R.cat(p.cat)
     await out(R.about, layout({ title: `${A.title} | ${T.siteName}`, desc: A.desc, pathname: R.about, alt: alts((r) => r.about), body: `
 <section class="band pagehero"><div class="wrap narrow">${crumbs([[A.title]])}<p class="kick rv">${A.title}</p><h1 class="rv">${esc(A.h1)}</h1><p class="lead2 rv">${esc(A.lead)}</p></div></section>
 <section class="stats"><div class="wrap sg">
-<div class="rv"><b data-count="${TOTAL}">0</b><span>${T.stLinks}</span></div>
-<div class="rv"><b data-count="${Object.values(brandCount).filter((n) => n >= 2).length}">0</b><span>${T.stBrands}</span></div>
-${members ? `<div class="rv"><b data-count="${Math.round(parseInt(members.replace(/\D/g, ''), 10) / 1000)}" data-suffix=" K">0</b><span>${T.stMembers}</span></div>` : `<div class="rv"><b data-count="${catsShown.length}">0</b><span>${T.nav[2].toLowerCase()}</span></div>`}
-<div class="rv"><b data-count="25" data-suffix="+">0</b><span>${T.stDay}</span></div>
+<div class="rv"><b data-count="${TOTAL}">${num(TOTAL)}</b><span>${T.stLinks}</span></div>
+<div class="rv"><b data-count="${Object.values(brandCount).filter((n) => n >= 2).length}">${Object.values(brandCount).filter((n) => n >= 2).length}</b><span>${T.stBrands}</span></div>
+${members ? `<div class="rv"><b data-count="${Math.round(parseInt(members.replace(/\D/g, ''), 10) / 1000)}" data-suffix=" K">${Math.round(parseInt(members.replace(/\D/g, ''), 10) / 1000)} K</b><span>${T.stMembers}</span></div>` : `<div class="rv"><b data-count="${catsShown.length}">${catsShown.length}</b><span>${T.nav[2].toLowerCase()}</span></div>`}
+<div class="rv"><b data-count="25" data-suffix="+">25+</b><span>${T.stDay}</span></div>
 </div></section>
 <section class="band"><div class="wrap">
 <div class="sh rv"><h2>${esc(A.doH)}</h2></div>
@@ -400,26 +430,50 @@ ${members ? `<div class="rv"><b data-count="${Math.round(parseInt(members.replac
   await out(`${pre(l)}/404.html`, layout({ title: `${T.e404T} | ${T.siteName}`, desc: T.e404T, pathname: `${pre(l)}/404`, noindex: true, body: `<section class="band"><div class="wrap narrow"><div class="lh"><h1>${T.e404H}</h1><p>${T.e404P}</p></div><form class="bigs" action="${R.search}" role="search"><input name="q" type="search" placeholder="${esc(T.what)}" aria-label="${T.search}"><button>${T.searchBtn}</button></form></div></section>` }));
 
   // índice del buscador y RSS de este idioma
-  const idx = posts.map((p) => ({
-    i: p.id, t: title(p), u: R.p(p), c: p.cat, b: p.brand && brandOk.has(p.brand) ? p.brand : '', d: p.date, v: p.views, m: p.img || '', l: p.link,
-    k: norm(`${title(p)} ${p.title} ${p.brand || ''} ${p.text.split('\n')[0]} ${catName(p.cat)} ${LOCALES.es.cats[p.cat]?.[1] || ''}`).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' '),
-  }));
+  // índice compacto: app.js reconstruye url, foto, fecha y enlace completo
+  const words = (str) => norm(str).replace(/[^a-z0-9 ]/g, ' ').split(' ').filter(Boolean);
+  const idx = posts.map((p) => {
+    const inT = new Set(words(title(p)));
+    const extra = [...new Set(words(`${p.title} ${p.brand || ''} ${p.text.split('\n')[0]} ${catName(p.cat)} ${LOCALES.es.cats[p.cat]?.[1] || ''}`))].filter((w) => !inT.has(w));
+    const o = { i: p.id, t: title(p), s: p.slug[l], c: p.cat, d: Math.round(Date.parse(p.date) / 1000), l: p.link.replace('https://c.onlyaff.app/', '~') };
+    if (p.brand && brandOk.has(p.brand)) o.b = p.brand;
+    if (p.views) o.v = p.views;
+    if (p.img) o.m = p.img.startsWith('/img/') ? 1 : p.img;
+    if (extra.length) o.k = extra.join(' ');
+    return o;
+  });
   await out(`${pre(l)}/search.json`, JSON.stringify(idx));
+  {
+    const dest = { c: Object.fromEntries(catsShown.map((k) => [k, R.cat(k)])), b: Object.fromEntries(brandsShown.map(([b]) => [b, R.brand(b)])), n: R.new };
+    await out(`${pre(l)}/p/404.html`, layout({ title: `${T.e404T} | ${T.siteName}`, desc: T.e404T, pathname: `${pre(l)}/p/404`, noindex: true, body: `<section class="band"><div class="wrap narrow"><div class="lh"><h1>${T.e404H}</h1><p>${T.e404P}</p></div><p class="btns"><a class="btn y" href="${R.new}">${T.seeNew}</a></p></div></section>
+<script>(function(){var D=${JSON.stringify(dest).replace(/</g, '\\u003c')};var m=[0,parseInt(location.pathname.split('/p/')[1]||'',10)];if(!m[1])return;fetch('/retired.json').then(function(r){return r.json()}).then(function(R){var x=R[m[1]];var u=(x&&((x[1]&&D.b[x[1]])||D.c[x[0]]))||D.n;location.replace(u)}).catch(function(){location.replace(D.n)})})()</script>` }));
+  }
   await out(`${pre(l)}/rss.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${T.siteName}</title><link>${SITE.url}${R.home}</link><description>${esc(T.homeD(num(posts.length)))}</description><language>${L.htmlLang.toLowerCase()}</language>${posts.slice(0, 50).map((p) => `<item><title>${esc(title(p))}</title><link>${SITE.url}${R.p(p)}</link><guid>${SITE.url}${R.p(p)}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`);
 }
 // =====================================================================
 
 // ---------- sitemap, robots y estáticos ----------
+await out('/retired.json', JSON.stringify(Object.fromEntries(retired.slice(0, 30000).map((p) => [p.id, p.brand && brandOk.has(p.brand) ? [p.cat, p.brand] : [p.cat]]))));
+// 301 de las fichas retiradas más recientes en español (Cloudflare admite 2.000 reglas fijas)
+{
+  const R = RT[DEF];
+  const live = new Map(posts.map((p) => [p.id, p]));
+  // un duplicado va a la ficha que se queda; el resto, a su marca o prenda
+  const to = (p) => (p.dupOf && live.has(p.dupOf) ? R.p(live.get(p.dupOf)) : p.brand && brandOk.has(p.brand) ? R.brand(p.brand) : catsShown.includes(p.cat) ? R.cat(p.cat) : R.new);
+  const rules = retired.filter((p) => !live.has(p.id)).slice(0, 1900).map((p) => `/p/${p.id}-${slugify(p.title) || 'producto'}/ ${to(p)} 301`);
+  await out('/_redirects', rules.join('\n') + '\n');
+  console.log(`Redirecciones 301: ${rules.length} · fichas retiradas en total: ${retired.length}`);
+}
 const sm = [];
 for (const l of LANGS) {
   const R = RT[l]; const L = LOCALES[l];
-  sm.push(R.home, R.new, R.hot, R.cats, R.brands, R.code, R.guides, R.bot, R.about, R.contact, ...L.guides.map((g) => R.guide(g.key)), ...catsShown.map((k) => R.cat(k)), ...brandsShown.map(([b]) => R.brand(b)));
+  sm.push(R.home, R.new, R.hot, R.cats, R.brands, R.code, R.guides, R.bot, R.about, R.contact, ...L.guides.map((g) => R.guide(g.key)), ...catsShown.map((k) => R.cat(k)), ...brandsShown.map(([b]) => R.brand(b)), ...[...COMBOS].map((x) => { const [b, c] = x.split('|'); return R.combo(b, c); }));
 }
 const smPosts = LANGS.flatMap((l) => posts.map((p) => `<url><loc>${SITE.url}${RT[l].p(p)}</loc><lastmod>${p.date.slice(0, 10)}</lastmod>${p.img && p.img.startsWith('/') ? `<image:image><image:loc>${SITE.url}${p.img}</image:loc></image:image>` : ''}</url>`));
 await out('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sm.map((u) => `<url><loc>${SITE.url}${u}</loc><lastmod>${lastDate.slice(0, 10)}</lastmod></url>`).join('\n')}\n${smPosts.join('\n')}\n</urlset>`);
 await out('/robots.txt', `User-agent: *\nAllow: /\n${LANGS.map((l) => `Disallow: ${RT[l].search}\nDisallow: ${RT[l].favs}`).join('\n')}\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 await out('/manifest.webmanifest', JSON.stringify({ name: SITE.name, short_name: SITE.short, start_url: '/', display: 'standalone', background_color: '#0a0a0a', theme_color: '#0a0a0a', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
-await out('/_headers', `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=31536000, immutable\n/*search.json\n  Cache-Control: public, max-age=300\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
+await out('/_headers', `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=31536000, immutable\n/*search.json\n  Cache-Control: public, max-age=300\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 
 await fs.mkdir(path.join(DIST, 'assets'), { recursive: true });
 await fs.copyFile(path.join(ROOT, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'), path.join(DIST, 'assets/archivo.woff2'));

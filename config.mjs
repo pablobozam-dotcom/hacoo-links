@@ -3,7 +3,7 @@ const EU_CHANNEL = 'https://t.me/linkshacooeu'; // canal "Hacoo Links Europe"
 export const SITE = {
   name: 'Hacoo Links España',
   short: 'Hacoo Links',
-  url: process.env.SITE_URL || 'https://hacoolinksespana.com', // cambia al dominio definitivo
+  url: process.env.SITE_URL || 'https://hacoolinksesp.com',
   lang: 'es-ES',
   channel: 'hacoolinkssesp',
   channelUrl: 'https://t.me/hacoolinkssesp',
@@ -27,6 +27,8 @@ export const SITE = {
   // Cloudflare Pages gratis admite 20.000 archivos por web. Cada producto ocupa 1 página por idioma + 1 foto,
   // así que solo se publican los N más recientes. Con 5 idiomas, 2.800 deja margen (~18.500 archivos).
   maxProducts: 2800,
+  // Páginas marca + prenda (p. ej. "Zapatillas Nike"): solo si hay al menos este número de productos
+  comboMin: 8,
   // Duplicados: mismo título y (misma foto o mismo enlace) → solo se publica el más reciente
   dedupe: true,
   dedupeMaxDiff: 14, // diferencia máxima de forma entre fotos (0 = idénticas, 256 = nada que ver)

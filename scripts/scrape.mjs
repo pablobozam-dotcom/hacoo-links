@@ -85,7 +85,11 @@ async function main() {
   let added = 0;
   while (true) {
     const posts = parse(await getPage(before));
-    if (!posts.length) break;
+    if (!posts.length) {
+      // Si la primera página no trae nada, Telegram ha cambiado algo: fallar para que GitHub avise por email
+      if (pages === 0) throw new Error('No se ha podido leer ningún post del canal (¿ha cambiado t.me/s?). Revisa scripts/scrape.mjs');
+      break;
+    }
     for (const p of posts) {
       if (!p.link) continue; // avisos, promos del bot…
       if (SITE.since && p.date && p.date.slice(0, 10) < SITE.since) continue;
